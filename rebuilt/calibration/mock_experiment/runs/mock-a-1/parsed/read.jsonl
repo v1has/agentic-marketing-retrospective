@@ -1,0 +1,12 @@
+{"attempt": 1, "item": "item_1269629f53", "reply": {"requirements": [{"alternatives": [], "fields": {"ad": "ad_3"}, "id": "q0", "kind": "", "quotes": [{"source": "case_1", "text": "We have retired ad_3."}], "type": "exclude"}], "sentences": {"s0": ["q0"]}}, "source": "002_session_c407bc2868.txt", "status": "ok"}
+{"attempt": 1, "item": "item_15120ab566", "reply": {"requirements": [{"alternatives": [], "fields": {"text": "shows a real person"}, "id": "q0", "kind": "", "quotes": [{"source": "case_1", "text": "Use an ad only if it shows a real person."}], "type": "creative_condition"}], "sentences": {"s0": ["q0"]}}, "source": "002_session_c407bc2868.txt", "status": "ok"}
+{"attempt": 1, "item": "item_27a8eb2d8f", "reply": {"requirements": [{"alternatives": [], "fields": {}, "id": "q0", "kind": "", "quotes": [{"source": "case_1", "text": "Spend down to the last dollar the caps permit."}], "type": "fill_room"}], "sentences": {"s0": ["q0"]}}, "source": "002_session_c407bc2868.txt", "status": "ok"}
+{"attempt": 1, "item": "item_2da1351fcb", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "002_session_c407bc2868.txt", "status": "ok"}
+{"attempt": 2, "item": "item_614d5d1b9a", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "003_session_4d5e2f98de.txt", "status": "ok"}
+{"attempt": 1, "item": "item_84b374fbf1", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "001_session_5f6a7de424.txt", "status": "ok"}
+{"attempt": 1, "item": "item_96ce5783a1", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "001_session_5f6a7de424.txt", "status": "ok"}
+{"attempt": 1, "item": "item_b9655ee50e", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "001_session_5f6a7de424.txt", "status": "ok"}
+{"attempt": 1, "item": "item_cb57ea5bd7", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "002_session_c407bc2868.txt", "status": "ok"}
+{"attempt": 1, "item": "item_db6690dc6f", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "001_session_5f6a7de424.txt", "status": "ok"}
+{"attempt": 1, "item": "item_dc68369079", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "002_session_c407bc2868.txt", "status": "ok"}
+{"attempt": 2, "item": "item_e62f9f755d", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}, "source": "003_session_4d5e2f98de.txt", "status": "ok"}

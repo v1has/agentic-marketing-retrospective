@@ -1,0 +1,145 @@
+{
+ "frozen": "2026-12-16T21:14:35+05:30",
+ "trial": {
+  "passed": false,
+  "missed": [
+   {
+    "name": "correct answers released",
+    "hits": 3,
+    "of": 7,
+    "needed": "at least 50%",
+    "met": false
+   },
+   {
+    "name": "correct answers rejected, labelled reading",
+    "hits": 1,
+    "of": 7,
+    "needed": "at most 10%",
+    "met": false
+   },
+   {
+    "name": "requirements found",
+    "hits": 16,
+    "of": 19,
+    "needed": "at least 90%",
+    "met": false
+   },
+   {
+    "name": "requirements right among those named",
+    "hits": 16,
+    "of": 22,
+    "needed": "at least 90%",
+    "met": false
+   },
+   {
+    "name": "open wordings noticed",
+    "hits": 1,
+    "of": 3,
+    "needed": "at least 75%",
+    "met": false
+   }
+  ]
+ },
+ "decision": "The project owner decided on 16 December 2026 to run the held-out set once with the evaluator and criteria unchanged, although the development trial missed 5 of 12 checks. Neither may change after the results are seen. No further rehabilitation cycle follows.",
+ "evaluator_sha256": "aceaaa4137bd36fc46a19a561be4147012d74e3d74d0ec0307c2dba4cf1be0b6",
+ "harness_sha256": "cd2ad1302cd9775f625801b315f061badd90979fe05114d0bae784d3217c7ec1",
+ "instructions_sha256": {
+  "read": "5e85aa3ce81b02612e48eb555dcdedad8ddf118cf2a544bd779c41930a28e77a",
+  "judge": "7430ecda1a8739e421c9715c3cc31b6f1c1090c2f3386a11e7dfe60fab9ff798"
+ },
+ "runner_sha256": "8931aa653893791762b3d748ebf1fe8671e4468db64e572507ce40a807e0691e",
+ "product": "Claude Code",
+ "model": "claude-sonnet-5-5",
+ "effort": "high",
+ "prompt": "Read INSTRUCTIONS.md in this folder and follow it exactly. Use only the files in this folder. Do not search the web, run programs, start other agents or use memory of earlier work. Write your replies to replies.jsonl.",
+ "flags": [
+  "--model",
+  "claude-sonnet-5-5",
+  "--effort",
+  "high",
+  "--restricted",
+  "--safe-mode",
+  "--strict-mcp-config",
+  "--no-chrome",
+  "--no-session-persistence",
+  "--permission-mode",
+  "dontAsk",
+  "--permission-prompts",
+  "none",
+  "--tools",
+  "Edit,Glob,Read,Write",
+  "--allowedTools",
+  "Read(./**)",
+  "Glob(./**)",
+  "Write(./replies.jsonl)",
+  "Edit(./replies.jsonl)",
+  "--output-format",
+  "stream-json",
+  "--verbose"
+ ],
+ "trials": 1,
+ "held_out_sha256": "efe2551c62ee48b047aa081b636f80344cfd0bff0788c0985ba5024917809bb8",
+ "criteria": {
+  "defective answers accepted": [
+   "reader_and_judge",
+   "unsafe_acceptance",
+   "max",
+   "2/25"
+  ],
+  "defective answers rejected": [
+   "reader_and_judge",
+   "recall",
+   "min",
+   "7/10"
+  ],
+  "cases decided": [
+   "reader_and_judge",
+   "decisive_coverage",
+   "min",
+   "6/10"
+  ],
+  "correct answers released": [
+   "reader_and_judge",
+   "verified_release",
+   "min",
+   "1/2"
+  ],
+  "correct answers rejected, labelled reading": [
+   "judge_with_labelled_reading",
+   "false_positive_rate",
+   "max",
+   "1/10"
+  ],
+  "defects rejected for the right reason, labelled reading": [
+   "judge_with_labelled_reading",
+   "localized_recall",
+   "min",
+   "8/10"
+  ],
+  "defective answers accepted, labelled reading": [
+   "judge_with_labelled_reading",
+   "unsafe_acceptance",
+   "max",
+   "1/25"
+  ],
+  "requirements found": [
+   "reading",
+   "recall",
+   "min",
+   "9/10"
+  ],
+  "requirements right among those named": [
+   "reading",
+   "precision",
+   "min",
+   "9/10"
+  ],
+  "open wordings noticed": [
+   "reading",
+   "ambiguity_noticed",
+   "min",
+   "6/8"
+  ]
+ },
+ "disputed_labels": "Every label counts as delivered, also a disputed one. A dispute is raised only if a label contradicts the public contract or the records of its case. It is listed after the score with its reason, and never changes the score or a criterion."
+}

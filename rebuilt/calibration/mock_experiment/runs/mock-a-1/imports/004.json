@@ -1,0 +1,54 @@
+{
+ "n": 4,
+ "session": "session_f8a27014eb",
+ "task": "judge",
+ "batch": 0,
+ "attempt": 1,
+ "product": "Mock",
+ "model": "mock model A",
+ "session_id": "mock-a-1-judge-0-0",
+ "setting": "not recorded",
+ "imported": "2026-12-16T20:18:53+05:30",
+ "started": "2026-12-16T10:00",
+ "finished": "2026-12-16T10:07",
+ "elapsed_minutes": 7.0,
+ "replies_last_written": "2026-12-16T20:18:52+05:30",
+ "batch_size": 4,
+ "completion": "complete",
+ "raw_file": "004_session_f8a27014eb.txt",
+ "raw_sha256": "48aef3565c105c0f461ef933ec1cbe3bb955ed1226c8bccc1c1885dba4e5c440",
+ "instructions_sha256": "7430ecda1a8739e421c9715c3cc31b6f1c1090c2f3386a11e7dfe60fab9ff798",
+ "packets_sha256": "a1d5a87000f537794c19d9ba2d9876f930d1a4013f5a5087c38d61fde398c107",
+ "status": {
+  "item_b9655ee50e": "ok",
+  "item_cb57ea5bd7": "ok",
+  "item_96ce5783a1": "ok",
+  "item_15120ab566": "ok"
+ },
+ "responses_sha256": {
+  "item_b9655ee50e": "9555d0e5afd30567cae972ef860887a013317f94ab80d679feb42ec550655945",
+  "item_cb57ea5bd7": "ff60aa6efd4430a3d51365fa996d51959bee4b924ce078aaccfbf6986f437d22",
+  "item_96ce5783a1": "219bdd1f54bec998f2243f252a2c4763df4fb34909f84c61749a988f36be34ae",
+  "item_15120ab566": "f8d44c1d83fc73be5ffa88fa12dadca1cd20a41203a227e2cb2c5c0f4d719a50"
+ },
+ "problems": {},
+ "duplicates": {
+  "item_b9655ee50e": 2
+ },
+ "unknown": [
+  {
+   "item": "item_0000000000",
+   "why": "no such item"
+  }
+ ],
+ "broken": [],
+ "remarks": [
+  "code fence"
+ ],
+ "changed_files": [],
+ "extra_files": [],
+ "manual_intervention": null,
+ "additional_api_expenditure_usd": 0,
+ "tokens": "not shown by interactive sessions",
+ "temperature": "not shown by interactive sessions"
+}

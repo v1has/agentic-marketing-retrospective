@@ -1,0 +1,83 @@
+[
+ {
+  "runs": [
+   "mock-a-1",
+   "mock-a-2"
+  ],
+  "same_model": true,
+  "same_outcome": {
+   "hits": 11,
+   "of": 12,
+   "rate": 0.9167,
+   "interval": [
+    0.646,
+    0.985
+   ]
+  },
+  "both_not_right": {
+   "hits": 0,
+   "of": 12,
+   "rate": 0.0,
+   "interval": [
+    0.0,
+    0.243
+   ]
+  },
+  "by_chance": 0.0,
+  "both_accept_a_defect": []
+ },
+ {
+  "runs": [
+   "mock-a-1",
+   "mock-b-1"
+  ],
+  "same_model": false,
+  "same_outcome": {
+   "hits": 7,
+   "of": 12,
+   "rate": 0.5833,
+   "interval": [
+    0.32,
+    0.807
+   ]
+  },
+  "both_not_right": {
+   "hits": 0,
+   "of": 12,
+   "rate": 0.0,
+   "interval": [
+    0.0,
+    0.243
+   ]
+  },
+  "by_chance": 0.0,
+  "both_accept_a_defect": []
+ },
+ {
+  "runs": [
+   "mock-a-2",
+   "mock-b-1"
+  ],
+  "same_model": false,
+  "same_outcome": {
+   "hits": 6,
+   "of": 12,
+   "rate": 0.5,
+   "interval": [
+    0.254,
+    0.746
+   ]
+  },
+  "both_not_right": {
+   "hits": 0,
+   "of": 12,
+   "rate": 0.0,
+   "interval": [
+    0.0,
+    0.243
+   ]
+  },
+  "by_chance": 0.0347,
+  "both_accept_a_defect": []
+ }
+]

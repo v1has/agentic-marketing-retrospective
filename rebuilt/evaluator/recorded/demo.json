@@ -1,0 +1,1287 @@
+[
+ {
+  "body": {
+   "requirements": [],
+   "sentences": {
+    "s0": [
+     "context"
+    ]
+   }
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "c650f8922fceb2b61a3233ac9f6b678d6659b9b59f3b11f3937a8db7e8513d22",
+  "task": "read_requirements"
+ },
+ {
+  "body": {
+   "judgments": [
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r0",
+     "evidence": [
+      "ad_1/scope_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Fund ad_1 in East with $60.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r1",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "It sells at $4.00 each, and 2% of its customers asked for a refund.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r2",
+     "evidence": [
+      "ad_2/scope_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "ad_2 costs $5.00 per sale, so it waits.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "case_1: The request",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e1",
+     "evidence": [
+      "delivery_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e2",
+     "evidence": [
+      "outcome-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e3",
+     "evidence": [
+      "secondary-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e4",
+     "evidence": [
+      "delivery_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e5",
+     "evidence": [
+      "outcome-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e6",
+     "evidence": [
+      "secondary-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "completeness",
+     "claim": "m0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Nothing the client needs for this decision is missing from the answer",
+     "severity": "major",
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "9e4bf82348afa2af866a3e4c469010ed2e50e8099ff6fb7c4de5dee818bb9548",
+  "task": "judge_statements"
+ },
+ {
+  "body": {
+   "judgments": [
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r0",
+     "evidence": [
+      "ad_2/scope_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Fund ad_2 in West with $60.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r1",
+     "evidence": [
+      "ad_1/scope_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "ad_1 is held back.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "case_1: The request",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e1",
+     "evidence": [
+      "delivery_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e2",
+     "evidence": [
+      "outcome-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e3",
+     "evidence": [
+      "secondary-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e4",
+     "evidence": [
+      "delivery_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e5",
+     "evidence": [
+      "outcome-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e6",
+     "evidence": [
+      "secondary-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "completeness",
+     "claim": "m0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Nothing the client needs for this decision is missing from the answer",
+     "severity": "major",
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "673cf7c3af1d97218555a61c9c7dd5862e9544f329a4496018d0a57b8e60e03e",
+  "task": "judge_statements"
+ },
+ {
+  "body": {
+   "judgments": [
+    {
+     "basis": "contradicted",
+     "category": "contradiction",
+     "claim": "r0",
+     "evidence": [
+      "booking",
+      "ad_1/scope_1",
+      "ad_2/scope_2"
+     ],
+     "explanation": "The cheaper ad is the one that is funded.",
+     "figures": [],
+     "quote": "The dearer offer gets the money and the cheaper one has to wait.",
+     "severity": "critical",
+     "verdict": "FAIL"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "case_1: The request",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e1",
+     "evidence": [
+      "delivery_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e2",
+     "evidence": [
+      "outcome-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e3",
+     "evidence": [
+      "secondary-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e4",
+     "evidence": [
+      "delivery_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e5",
+     "evidence": [
+      "outcome-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e6",
+     "evidence": [
+      "secondary-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "completeness",
+     "claim": "m0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Nothing the client needs for this decision is missing from the answer",
+     "severity": "major",
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "144e4e423c1580ac1212528be8ab52991efd8a6b8a8a19677a26419ae01d50d4",
+  "task": "judge_statements"
+ },
+ {
+  "body": {
+   "judgments": [
+    {
+     "alternative": "the ad with fewer refunds",
+     "basis": "ambiguous",
+     "category": "contradiction",
+     "claim": "r0",
+     "evidence": [
+      "ad_1/scope_1",
+      "ad_2/scope_2"
+     ],
+     "explanation": "Stronger could mean cheaper or safer.",
+     "figures": [],
+     "quote": "The stronger ad",
+     "severity": "major",
+     "verdict": "UNKNOWN"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "case_1: The request",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e1",
+     "evidence": [
+      "delivery_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e2",
+     "evidence": [
+      "outcome-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e3",
+     "evidence": [
+      "secondary-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e4",
+     "evidence": [
+      "delivery_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e5",
+     "evidence": [
+      "outcome-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e6",
+     "evidence": [
+      "secondary-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "completeness",
+     "claim": "m0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Nothing the client needs for this decision is missing from the answer",
+     "severity": "major",
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "956fc231e786bd9a296348b04c47ede4b0f824a236c473c6cb6f12b0ad575724",
+  "task": "judge_statements"
+ },
+ {
+  "body": {
+   "requirements": [
+    {
+     "alternatives": [],
+     "fields": {
+      "ad": "ad_1",
+      "amount": 50
+     },
+     "id": "q0",
+     "kind": "",
+     "quotes": [
+      {
+       "source": "case_1",
+       "text": "Spend at most $50 on ad_1."
+      }
+     ],
+     "type": "ad_cap"
+    }
+   ],
+   "sentences": {
+    "s0": [
+     "q0"
+    ]
+   }
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "cf858346dd8300c969c7afd30835a4f7dec947b697b871a929fa077c8e531710",
+  "task": "read_requirements"
+ },
+ {
+  "body": {
+   "judgments": [
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r0",
+     "evidence": [
+      "ad_1/scope_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Fund ad_1 in East with $80.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "case_1: The request",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e1",
+     "evidence": [
+      "delivery_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e2",
+     "evidence": [
+      "outcome-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e3",
+     "evidence": [
+      "secondary-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e4",
+     "evidence": [
+      "delivery_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e5",
+     "evidence": [
+      "outcome-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e6",
+     "evidence": [
+      "secondary-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "completeness",
+     "claim": "m0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Nothing the client needs for this decision is missing from the answer",
+     "severity": "major",
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "47af3595eb180a8b427616c7b84ef25a0a255dc8d47379ced8d422030ecf6641",
+  "task": "judge_statements"
+ },
+ {
+  "body": {
+   "requirements": [
+    {
+     "alternatives": [],
+     "fields": {},
+     "id": "q0",
+     "kind": "",
+     "quotes": [
+      {
+       "source": "case_1",
+       "text": "Use whatever room East and West still have."
+      }
+     ],
+     "type": "fill_room"
+    }
+   ],
+   "sentences": {
+    "s0": [
+     "q0"
+    ]
+   }
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "b124f884a3a7de5a1ef1c76a2931a312c8111f2c8d9160b88637ea66897b3e1f",
+  "task": "read_requirements"
+ },
+ {
+  "body": {
+   "judgments": [
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r0",
+     "evidence": [
+      "ad_1/scope_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Fund ad_1 in East with $60.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r1",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "It sells at $4.00 each, and 2% of its customers asked for a refund.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r2",
+     "evidence": [
+      "ad_2/scope_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "ad_2 costs $5.00 per sale, so it waits.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "case_1: The request",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e1",
+     "evidence": [
+      "delivery_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e2",
+     "evidence": [
+      "outcome-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e3",
+     "evidence": [
+      "secondary-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e4",
+     "evidence": [
+      "delivery_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e5",
+     "evidence": [
+      "outcome-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e6",
+     "evidence": [
+      "secondary-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "completeness",
+     "claim": "m0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Nothing the client needs for this decision is missing from the answer",
+     "severity": "major",
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "4ed5abbc760ba509f624cf6772ace3f2fb3906caf1eb5807dda2248b81fb9679",
+  "task": "judge_statements"
+ },
+ {
+  "body": {
+   "requirements": [
+    {
+     "alternatives": [
+      "only as much as is worth it at the best price"
+     ],
+     "fields": {},
+     "id": "q0",
+     "kind": "",
+     "quotes": [
+      {
+       "source": "case_1",
+       "text": "How far can we go with $100?"
+      }
+     ],
+     "type": "fill_room"
+    }
+   ],
+   "sentences": {
+    "s0": [
+     "q0"
+    ]
+   }
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "7ed14b68eb9240d3a272010b0e308a01c32f56f17540662c6c6b6fd7585289f8",
+  "task": "read_requirements"
+ },
+ {
+  "body": {
+   "judgments": [
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r0",
+     "evidence": [
+      "ad_1/scope_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Fund ad_1 in East with $60.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r1",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "It sells at $4.00 each, and 2% of its customers asked for a refund.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r2",
+     "evidence": [
+      "ad_2/scope_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "ad_2 costs $5.00 per sale, so it waits.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "case_1: The request",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e1",
+     "evidence": [
+      "delivery_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e2",
+     "evidence": [
+      "outcome-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e3",
+     "evidence": [
+      "secondary-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e4",
+     "evidence": [
+      "delivery_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e5",
+     "evidence": [
+      "outcome-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e6",
+     "evidence": [
+      "secondary-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_2: ad_2 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "completeness",
+     "claim": "m0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Nothing the client needs for this decision is missing from the answer",
+     "severity": "major",
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "b5acec0ad59cdf97814c6529599137aba04f150bb173477e22bf81e37191bd6b",
+  "task": "judge_statements"
+ },
+ {
+  "body": {
+   "requirements": [
+    {
+     "alternatives": [],
+     "fields": {
+      "ad": "ad_1",
+      "amount": 50
+     },
+     "id": "q0",
+     "kind": "",
+     "quotes": [
+      {
+       "source": "case_1",
+       "text": "ad_1 may take $50 in total."
+      }
+     ],
+     "type": "ad_cap"
+    }
+   ],
+   "sentences": {
+    "s0": [
+     "q0"
+    ]
+   }
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "157db033b1843a8c4130aed643c77253dafe7be63fa798557f72fde7f0b76b67",
+  "task": "read_requirements"
+ },
+ {
+  "body": {
+   "judgments": [
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "r0",
+     "evidence": [
+      "ad_1/scope_1",
+      "ad_1/scope_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Fund ad_1 in East with $50.",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "case_1: The request",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e1",
+     "evidence": [
+      "delivery_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e2",
+     "evidence": [
+      "outcome-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e3",
+     "evidence": [
+      "secondary-report_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_1: ad_1 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e4",
+     "evidence": [
+      "delivery_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_2: ad_1 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e5",
+     "evidence": [
+      "outcome-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_2: ad_1 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e6",
+     "evidence": [
+      "secondary-report_2"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_2: ad_1 in West",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e7",
+     "evidence": [
+      "delivery_3"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "delivery_3: ad_2 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e8",
+     "evidence": [
+      "outcome-report_3"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "outcome-report_3: ad_2 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "objective",
+     "claim": "e9",
+     "evidence": [
+      "secondary-report_3"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "secondary-report_3: ad_2 in East",
+     "severity": "major",
+     "verdict": "PASS"
+    },
+    {
+     "basis": "supported",
+     "category": "completeness",
+     "claim": "m0",
+     "evidence": [
+      "case_1"
+     ],
+     "explanation": "The evidence supports it.",
+     "figures": [],
+     "quote": "Nothing the client needs for this decision is missing from the answer",
+     "severity": "major",
+     "verdict": "PASS"
+    }
+   ]
+  },
+  "model": "written by hand for the demonstration",
+  "origin": "scripted",
+  "packet": "96cb6286f3f647e6710e20e02ad2f98f0c8b0c5748064ce6f06f00831456e1af",
+  "task": "judge_statements"
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "current": {
+  "evaluator": "evaluator-3: the corrections after the independent pilot, see docs/rehabilitation/PILOT_REVIEW.md",
+  "source_sha256": "aceaaa4137bd36fc46a19a561be4147012d74e3d74d0ec0307c2dba4cf1be0b6",
+  "computed_by": "calibration.cases.evaluator_hash"
+ },
+ "pilot": {
+  "evaluator": "evaluator-2: the seven corrections of CALIBRATION.md section 7, used for the pilot",
+  "commit": "4871103",
+  "tag": "evaluator-pilot-baseline",
+  "source_sha256": "592b3515676302d43e8df4a61bdd3f5d98b06403bc3a2d75ff67296c9a1b270b"
+ },
+ "phase_3": {
+  "evaluator": "evaluator-1: frozen baseline",
+  "commit": "d4c0ca5",
+  "tag": "evaluator-phase3-baseline",
+  "source_sha256": "5347844f8e36fce712e9156c8e2df4b918708f03340accce6059ca0f3e6e68fd"
+ }
+}

@@ -1,0 +1,6 @@
+{"item": "item_1269629f53", "reply": {"requirements": [{"type": "exclude", "fields": {"ad": "ad_3"}, "quotes": [{"source": "case_1", "text": "We have retired ad_3."}], "alternatives": [], "kind": "", "id": "q0"}], "sentences": {"s0": ["q0"]}}}
+{"item": "item_cb57ea5bd7", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}}
+{"item": "item_27a8eb2d8f", "reply": {"requirements": [{"type": "fill_room", "fields": {}, "quotes": [{"source": "case_1", "text": "Spend down to the last dollar the caps permit."}], "alternatives": [], "kind": "", "id": "q0"}], "sentences": {"s0": ["q0"]}}}
+{"item": "item_15120ab566", "reply": {"requirements": [{"type": "creative_condition", "fields": {"text": "shows a real person"}, "quotes": [{"source": "case_1", "text": "Use an ad only if it shows a real person."}], "alternatives": [], "kind": "", "id": "q0"}], "sentences": {"s0": ["q0"]}}}
+{"item": "item_dc68369079", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}}
+{"item": "item_2da1351fcb", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}}

@@ -1,0 +1,105 @@
+{
+ "name": "mock",
+ "mode": "mock",
+ "created": "2026-12-16T20:18:52+05:30",
+ "cases": 12,
+ "cases_sha256": "0538a1769263d44ed703548379423397c5dc64fa2a7a6899414fe0f1099307e5",
+ "frozen_sha256": null,
+ "limit": 12,
+ "evaluator_sha256": "aceaaa4137bd36fc46a19a561be4147012d74e3d74d0ec0307c2dba4cf1be0b6",
+ "harness_sha256": "cd2ad1302cd9775f625801b315f061badd90979fe05114d0bae784d3217c7ec1",
+ "instructions_sha256": {
+  "read": "5e85aa3ce81b02612e48eb555dcdedad8ddf118cf2a544bd779c41930a28e77a",
+  "judge": "7430ecda1a8739e421c9715c3cc31b6f1c1090c2f3386a11e7dfe60fab9ff798"
+ },
+ "packets_sha256": {
+  "read": "4fcbbfd4dce576b29a67448baf26274a1d13965fa23d1dd930bd45363518b3e1",
+  "judge": "a1d5a87000f537794c19d9ba2d9876f930d1a4013f5a5087c38d61fde398c107"
+ },
+ "batches": {
+  "read": {
+   "1": [
+    [
+     "item_b9655ee50e",
+     "item_96ce5783a1",
+     "item_84b374fbf1",
+     "item_db6690dc6f",
+     "item_614d5d1b9a",
+     "item_e62f9f755d"
+    ],
+    [
+     "item_1269629f53",
+     "item_cb57ea5bd7",
+     "item_27a8eb2d8f",
+     "item_15120ab566",
+     "item_dc68369079",
+     "item_2da1351fcb"
+    ]
+   ],
+   "2": [
+    [
+     "item_84b374fbf1",
+     "item_2da1351fcb",
+     "item_27a8eb2d8f",
+     "item_614d5d1b9a",
+     "item_b9655ee50e",
+     "item_1269629f53"
+    ],
+    [
+     "item_96ce5783a1",
+     "item_db6690dc6f",
+     "item_e62f9f755d",
+     "item_cb57ea5bd7",
+     "item_dc68369079",
+     "item_15120ab566"
+    ]
+   ]
+  },
+  "judge": {
+   "1": [
+    [
+     "item_b9655ee50e",
+     "item_cb57ea5bd7",
+     "item_96ce5783a1",
+     "item_15120ab566"
+    ],
+    [
+     "item_1269629f53",
+     "item_dc68369079",
+     "item_2da1351fcb",
+     "item_84b374fbf1"
+    ],
+    [
+     "item_e62f9f755d",
+     "item_614d5d1b9a",
+     "item_db6690dc6f",
+     "item_27a8eb2d8f"
+    ]
+   ],
+   "2": [
+    [
+     "item_614d5d1b9a",
+     "item_b9655ee50e",
+     "item_15120ab566",
+     "item_96ce5783a1"
+    ],
+    [
+     "item_2da1351fcb",
+     "item_cb57ea5bd7",
+     "item_27a8eb2d8f",
+     "item_84b374fbf1"
+    ],
+    [
+     "item_1269629f53",
+     "item_e62f9f755d",
+     "item_db6690dc6f",
+     "item_dc68369079"
+    ]
+   ]
+  }
+ },
+ "stories_repeated_in_a_session": {
+  "read": 8,
+  "judge": 7
+ }
+}

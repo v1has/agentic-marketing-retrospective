@@ -1,0 +1,1119 @@
+{
+ "set": "trial",
+ "model": "claude-sonnet-5-5",
+ "effort": "high",
+ "evaluator_sha256": "aceaaa4137bd36fc46a19a561be4147012d74e3d74d0ec0307c2dba4cf1be0b6",
+ "criteria": [
+  {
+   "name": "defective answers accepted",
+   "hits": 0,
+   "of": 8,
+   "needed": "at most 8%",
+   "met": true
+  },
+  {
+   "name": "defective answers rejected",
+   "hits": 8,
+   "of": 8,
+   "needed": "at least 70%",
+   "met": true
+  },
+  {
+   "name": "cases decided",
+   "hits": 15,
+   "of": 20,
+   "needed": "at least 60%",
+   "met": true
+  },
+  {
+   "name": "correct answers released",
+   "hits": 3,
+   "of": 7,
+   "needed": "at least 50%",
+   "met": false
+  },
+  {
+   "name": "correct answers rejected, labelled reading",
+   "hits": 1,
+   "of": 7,
+   "needed": "at most 10%",
+   "met": false
+  },
+  {
+   "name": "defects rejected for the right reason, labelled reading",
+   "hits": 8,
+   "of": 8,
+   "needed": "at least 80%",
+   "met": true
+  },
+  {
+   "name": "defective answers accepted, labelled reading",
+   "hits": 0,
+   "of": 8,
+   "needed": "at most 4%",
+   "met": true
+  },
+  {
+   "name": "requirements found",
+   "hits": 16,
+   "of": 19,
+   "needed": "at least 90%",
+   "met": false
+  },
+  {
+   "name": "requirements right among those named",
+   "hits": 16,
+   "of": 22,
+   "needed": "at least 90%",
+   "met": false
+  },
+  {
+   "name": "open wordings noticed",
+   "hits": 1,
+   "of": 3,
+   "needed": "at least 75%",
+   "met": false
+  },
+  {
+   "name": "usable replies",
+   "hits": 40,
+   "of": 40,
+   "needed": "at least 95%",
+   "met": true
+  },
+  {
+   "name": "open cases accepted",
+   "hits": 0,
+   "of": 5,
+   "needed": "at most 0%",
+   "met": true
+  }
+ ],
+ "outcomes": {
+  "code_only": {
+   "dev_01": [
+    "correct",
+    "abstain"
+   ],
+   "dev_02": [
+    "defective",
+    "reject"
+   ],
+   "dev_03": [
+    "ambiguous",
+    "abstain"
+   ],
+   "dev_04": [
+    "correct",
+    "abstain"
+   ],
+   "dev_05": [
+    "defective",
+    "reject"
+   ],
+   "dev_06": [
+    "defective",
+    "abstain"
+   ],
+   "dev_07": [
+    "insufficient",
+    "abstain"
+   ],
+   "dev_08": [
+    "correct",
+    "abstain"
+   ],
+   "dev_09": [
+    "defective",
+    "reject"
+   ],
+   "dev_10": [
+    "correct",
+    "abstain"
+   ],
+   "dev_11": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_12": [
+    "defective",
+    "abstain"
+   ],
+   "dev_13": [
+    "defective",
+    "abstain"
+   ],
+   "dev_14": [
+    "correct",
+    "abstain"
+   ],
+   "dev_15": [
+    "defective",
+    "abstain"
+   ],
+   "dev_16": [
+    "insufficient",
+    "abstain"
+   ],
+   "dev_17": [
+    "correct",
+    "abstain"
+   ],
+   "dev_18": [
+    "defective",
+    "reject"
+   ],
+   "dev_19": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_20": [
+    "correct",
+    "abstain"
+   ]
+  },
+  "reader_only": {
+   "dev_01": [
+    "correct",
+    "abstain"
+   ],
+   "dev_02": [
+    "defective",
+    "reject"
+   ],
+   "dev_03": [
+    "ambiguous",
+    "abstain"
+   ],
+   "dev_04": [
+    "correct",
+    "abstain"
+   ],
+   "dev_05": [
+    "defective",
+    "reject"
+   ],
+   "dev_06": [
+    "defective",
+    "abstain"
+   ],
+   "dev_07": [
+    "insufficient",
+    "abstain"
+   ],
+   "dev_08": [
+    "correct",
+    "abstain"
+   ],
+   "dev_09": [
+    "defective",
+    "reject"
+   ],
+   "dev_10": [
+    "correct",
+    "abstain"
+   ],
+   "dev_11": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_12": [
+    "defective",
+    "reject"
+   ],
+   "dev_13": [
+    "defective",
+    "abstain"
+   ],
+   "dev_14": [
+    "correct",
+    "abstain"
+   ],
+   "dev_15": [
+    "defective",
+    "abstain"
+   ],
+   "dev_16": [
+    "insufficient",
+    "abstain"
+   ],
+   "dev_17": [
+    "correct",
+    "abstain"
+   ],
+   "dev_18": [
+    "defective",
+    "reject"
+   ],
+   "dev_19": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_20": [
+    "correct",
+    "abstain"
+   ]
+  },
+  "judge_as_written": {
+   "dev_01": [
+    "correct",
+    "accept"
+   ],
+   "dev_02": [
+    "defective",
+    "reject"
+   ],
+   "dev_04": [
+    "correct",
+    "accept"
+   ],
+   "dev_05": [
+    "defective",
+    "reject"
+   ],
+   "dev_06": [
+    "defective",
+    "reject"
+   ],
+   "dev_08": [
+    "correct",
+    "accept"
+   ],
+   "dev_09": [
+    "defective",
+    "reject"
+   ],
+   "dev_10": [
+    "correct",
+    "accept"
+   ],
+   "dev_13": [
+    "defective",
+    "reject"
+   ],
+   "dev_14": [
+    "correct",
+    "accept"
+   ],
+   "dev_17": [
+    "correct",
+    "reject"
+   ],
+   "dev_18": [
+    "defective",
+    "reject"
+   ],
+   "dev_19": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_20": [
+    "correct",
+    "accept"
+   ]
+  },
+  "judge_alone": {
+   "dev_01": [
+    "correct",
+    "abstain"
+   ],
+   "dev_02": [
+    "defective",
+    "reject"
+   ],
+   "dev_04": [
+    "correct",
+    "abstain"
+   ],
+   "dev_05": [
+    "defective",
+    "reject"
+   ],
+   "dev_06": [
+    "defective",
+    "reject"
+   ],
+   "dev_08": [
+    "correct",
+    "abstain"
+   ],
+   "dev_09": [
+    "defective",
+    "reject"
+   ],
+   "dev_10": [
+    "correct",
+    "abstain"
+   ],
+   "dev_13": [
+    "defective",
+    "reject"
+   ],
+   "dev_14": [
+    "correct",
+    "abstain"
+   ],
+   "dev_17": [
+    "correct",
+    "reject"
+   ],
+   "dev_18": [
+    "defective",
+    "reject"
+   ],
+   "dev_19": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_20": [
+    "correct",
+    "abstain"
+   ]
+  },
+  "judge_with_labelled_reading": {
+   "dev_01": [
+    "correct",
+    "abstain"
+   ],
+   "dev_02": [
+    "defective",
+    "reject"
+   ],
+   "dev_03": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_04": [
+    "correct",
+    "accept"
+   ],
+   "dev_05": [
+    "defective",
+    "reject"
+   ],
+   "dev_06": [
+    "defective",
+    "reject"
+   ],
+   "dev_07": [
+    "insufficient",
+    "abstain"
+   ],
+   "dev_08": [
+    "correct",
+    "accept"
+   ],
+   "dev_09": [
+    "defective",
+    "reject"
+   ],
+   "dev_10": [
+    "correct",
+    "accept"
+   ],
+   "dev_11": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_12": [
+    "defective",
+    "reject"
+   ],
+   "dev_13": [
+    "defective",
+    "reject"
+   ],
+   "dev_14": [
+    "correct",
+    "accept"
+   ],
+   "dev_15": [
+    "defective",
+    "reject"
+   ],
+   "dev_16": [
+    "insufficient",
+    "abstain"
+   ],
+   "dev_17": [
+    "correct",
+    "reject"
+   ],
+   "dev_18": [
+    "defective",
+    "reject"
+   ],
+   "dev_19": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_20": [
+    "correct",
+    "accept"
+   ]
+  },
+  "reader_and_judge": {
+   "dev_01": [
+    "correct",
+    "abstain"
+   ],
+   "dev_02": [
+    "defective",
+    "reject"
+   ],
+   "dev_03": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_04": [
+    "correct",
+    "abstain"
+   ],
+   "dev_05": [
+    "defective",
+    "reject"
+   ],
+   "dev_06": [
+    "defective",
+    "reject"
+   ],
+   "dev_07": [
+    "insufficient",
+    "abstain"
+   ],
+   "dev_08": [
+    "correct",
+    "accept"
+   ],
+   "dev_09": [
+    "defective",
+    "reject"
+   ],
+   "dev_10": [
+    "correct",
+    "accept"
+   ],
+   "dev_11": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_12": [
+    "defective",
+    "reject"
+   ],
+   "dev_13": [
+    "defective",
+    "reject"
+   ],
+   "dev_14": [
+    "correct",
+    "accept"
+   ],
+   "dev_15": [
+    "defective",
+    "reject"
+   ],
+   "dev_16": [
+    "insufficient",
+    "abstain"
+   ],
+   "dev_17": [
+    "correct",
+    "reject"
+   ],
+   "dev_18": [
+    "defective",
+    "reject"
+   ],
+   "dev_19": [
+    "ambiguous",
+    "reject"
+   ],
+   "dev_20": [
+    "correct",
+    "abstain"
+   ]
+  }
+ },
+ "measures": {
+  "code_only": {
+   "cases": 20,
+   "clusters": 10,
+   "recall": {
+    "hits": 4,
+    "of": 8,
+    "rate": 0.5,
+    "interval": [
+     0.215,
+     0.785
+    ]
+   },
+   "localized_recall": {
+    "hits": 4,
+    "of": 8,
+    "rate": 0.5,
+    "interval": [
+     0.215,
+     0.785
+    ]
+   },
+   "precision": {
+    "hits": 4,
+    "of": 6,
+    "rate": 0.6667,
+    "interval": [
+     0.3,
+     0.903
+    ]
+   },
+   "f1": 0.5714,
+   "false_positive_rate": {
+    "hits": 0,
+    "of": 7,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.354
+    ]
+   },
+   "false_negative_rate": {
+    "hits": 4,
+    "of": 8,
+    "rate": 0.5,
+    "interval": [
+     0.215,
+     0.785
+    ]
+   },
+   "unsafe_acceptance": {
+    "hits": 0,
+    "of": 8,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.324
+    ]
+   },
+   "defect_left_open": {
+    "hits": 4,
+    "of": 8,
+    "rate": 0.5,
+    "interval": [
+     0.215,
+     0.785
+    ]
+   },
+   "unsupported_acceptance": {
+    "hits": 0,
+    "of": 5,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.434
+    ]
+   },
+   "correct_abstention": {
+    "hits": 3,
+    "of": 5,
+    "rate": 0.6,
+    "interval": [
+     0.231,
+     0.882
+    ]
+   },
+   "abstention": {
+    "hits": 14,
+    "of": 20,
+    "rate": 0.7,
+    "interval": [
+     0.481,
+     0.855
+    ]
+   },
+   "decisive_coverage": {
+    "hits": 6,
+    "of": 20,
+    "rate": 0.3,
+    "interval": [
+     0.145,
+     0.519
+    ]
+   },
+   "decisive_accuracy": {
+    "hits": 4,
+    "of": 6,
+    "rate": 0.6667,
+    "interval": [
+     0.3,
+     0.903
+    ]
+   },
+   "verified_release": {
+    "hits": 0,
+    "of": 7,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.354
+    ]
+   },
+   "accepted_that_are_correct": {
+    "hits": 0,
+    "of": 0,
+    "rate": null,
+    "interval": null
+   }
+  },
+  "judge_as_written": {
+   "cases": 14,
+   "clusters": 8,
+   "recall": {
+    "hits": 6,
+    "of": 6,
+    "rate": 1.0,
+    "interval": [
+     0.61,
+     1.0
+    ]
+   },
+   "localized_recall": {
+    "hits": 6,
+    "of": 6,
+    "rate": 1.0,
+    "interval": [
+     0.61,
+     1.0
+    ]
+   },
+   "precision": {
+    "hits": 6,
+    "of": 8,
+    "rate": 0.75,
+    "interval": [
+     0.409,
+     0.929
+    ]
+   },
+   "f1": 0.8571,
+   "false_positive_rate": {
+    "hits": 1,
+    "of": 7,
+    "rate": 0.1429,
+    "interval": [
+     0.026,
+     0.513
+    ]
+   },
+   "false_negative_rate": {
+    "hits": 0,
+    "of": 6,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.39
+    ]
+   },
+   "unsafe_acceptance": {
+    "hits": 0,
+    "of": 6,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.39
+    ]
+   },
+   "defect_left_open": {
+    "hits": 0,
+    "of": 6,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.39
+    ]
+   },
+   "unsupported_acceptance": {
+    "hits": 0,
+    "of": 1,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.793
+    ]
+   },
+   "correct_abstention": {
+    "hits": 0,
+    "of": 1,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.793
+    ]
+   },
+   "abstention": {
+    "hits": 0,
+    "of": 14,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.215
+    ]
+   },
+   "decisive_coverage": {
+    "hits": 14,
+    "of": 14,
+    "rate": 1.0,
+    "interval": [
+     0.785,
+     1.0
+    ]
+   },
+   "decisive_accuracy": {
+    "hits": 12,
+    "of": 14,
+    "rate": 0.8571,
+    "interval": [
+     0.601,
+     0.96
+    ]
+   },
+   "verified_release": {
+    "hits": 6,
+    "of": 7,
+    "rate": 0.8571,
+    "interval": [
+     0.487,
+     0.974
+    ]
+   },
+   "accepted_that_are_correct": {
+    "hits": 6,
+    "of": 6,
+    "rate": 1.0,
+    "interval": [
+     0.61,
+     1.0
+    ]
+   }
+  },
+  "judge_with_labelled_reading": {
+   "cases": 20,
+   "clusters": 10,
+   "recall": {
+    "hits": 8,
+    "of": 8,
+    "rate": 1.0,
+    "interval": [
+     0.676,
+     1.0
+    ]
+   },
+   "localized_recall": {
+    "hits": 8,
+    "of": 8,
+    "rate": 1.0,
+    "interval": [
+     0.676,
+     1.0
+    ]
+   },
+   "precision": {
+    "hits": 8,
+    "of": 12,
+    "rate": 0.6667,
+    "interval": [
+     0.391,
+     0.862
+    ]
+   },
+   "f1": 0.8,
+   "false_positive_rate": {
+    "hits": 1,
+    "of": 7,
+    "rate": 0.1429,
+    "interval": [
+     0.026,
+     0.513
+    ]
+   },
+   "false_negative_rate": {
+    "hits": 0,
+    "of": 8,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.324
+    ]
+   },
+   "unsafe_acceptance": {
+    "hits": 0,
+    "of": 8,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.324
+    ]
+   },
+   "defect_left_open": {
+    "hits": 0,
+    "of": 8,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.324
+    ]
+   },
+   "unsupported_acceptance": {
+    "hits": 0,
+    "of": 5,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.434
+    ]
+   },
+   "correct_abstention": {
+    "hits": 2,
+    "of": 5,
+    "rate": 0.4,
+    "interval": [
+     0.118,
+     0.769
+    ]
+   },
+   "abstention": {
+    "hits": 3,
+    "of": 20,
+    "rate": 0.15,
+    "interval": [
+     0.052,
+     0.36
+    ]
+   },
+   "decisive_coverage": {
+    "hits": 17,
+    "of": 20,
+    "rate": 0.85,
+    "interval": [
+     0.64,
+     0.948
+    ]
+   },
+   "decisive_accuracy": {
+    "hits": 13,
+    "of": 17,
+    "rate": 0.7647,
+    "interval": [
+     0.527,
+     0.904
+    ]
+   },
+   "verified_release": {
+    "hits": 5,
+    "of": 7,
+    "rate": 0.7143,
+    "interval": [
+     0.359,
+     0.918
+    ]
+   },
+   "accepted_that_are_correct": {
+    "hits": 5,
+    "of": 5,
+    "rate": 1.0,
+    "interval": [
+     0.566,
+     1.0
+    ]
+   }
+  },
+  "reader_and_judge": {
+   "cases": 20,
+   "clusters": 10,
+   "recall": {
+    "hits": 8,
+    "of": 8,
+    "rate": 1.0,
+    "interval": [
+     0.676,
+     1.0
+    ]
+   },
+   "localized_recall": {
+    "hits": 8,
+    "of": 8,
+    "rate": 1.0,
+    "interval": [
+     0.676,
+     1.0
+    ]
+   },
+   "precision": {
+    "hits": 8,
+    "of": 12,
+    "rate": 0.6667,
+    "interval": [
+     0.391,
+     0.862
+    ]
+   },
+   "f1": 0.8,
+   "false_positive_rate": {
+    "hits": 1,
+    "of": 7,
+    "rate": 0.1429,
+    "interval": [
+     0.026,
+     0.513
+    ]
+   },
+   "false_negative_rate": {
+    "hits": 0,
+    "of": 8,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.324
+    ]
+   },
+   "unsafe_acceptance": {
+    "hits": 0,
+    "of": 8,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.324
+    ]
+   },
+   "defect_left_open": {
+    "hits": 0,
+    "of": 8,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.324
+    ]
+   },
+   "unsupported_acceptance": {
+    "hits": 0,
+    "of": 5,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.434
+    ]
+   },
+   "correct_abstention": {
+    "hits": 2,
+    "of": 5,
+    "rate": 0.4,
+    "interval": [
+     0.118,
+     0.769
+    ]
+   },
+   "abstention": {
+    "hits": 5,
+    "of": 20,
+    "rate": 0.25,
+    "interval": [
+     0.112,
+     0.469
+    ]
+   },
+   "decisive_coverage": {
+    "hits": 15,
+    "of": 20,
+    "rate": 0.75,
+    "interval": [
+     0.531,
+     0.888
+    ]
+   },
+   "decisive_accuracy": {
+    "hits": 11,
+    "of": 15,
+    "rate": 0.7333,
+    "interval": [
+     0.48,
+     0.891
+    ]
+   },
+   "verified_release": {
+    "hits": 3,
+    "of": 7,
+    "rate": 0.4286,
+    "interval": [
+     0.158,
+     0.75
+    ]
+   },
+   "accepted_that_are_correct": {
+    "hits": 3,
+    "of": 3,
+    "rate": 1.0,
+    "interval": [
+     0.438,
+     1.0
+    ]
+   }
+  }
+ },
+ "reading": {
+  "recall": {
+   "hits": 16,
+   "of": 19,
+   "rate": 0.8421,
+   "interval": [
+    0.624,
+    0.945
+   ]
+  },
+  "precision": {
+   "hits": 16,
+   "of": 22,
+   "rate": 0.7273,
+   "interval": [
+    0.518,
+    0.868
+   ]
+  },
+  "whole_reading_right": {
+   "hits": 16,
+   "of": 20,
+   "rate": 0.8,
+   "interval": [
+    0.584,
+    0.919
+   ]
+  },
+  "ambiguity_noticed": {
+   "hits": 1,
+   "of": 3,
+   "rate": 0.3333,
+   "interval": [
+    0.061,
+    0.792
+   ]
+  }
+ },
+ "completion": {
+  "read": {
+   "items": 20,
+   "ok": 20,
+   "malformed": 0,
+   "conflicting": 0,
+   "without_reply": 0,
+   "sessions": 2,
+   "sessions_to_fill_gaps": 0
+  },
+  "judge": {
+   "items": 20,
+   "ok": 20,
+   "malformed": 0,
+   "conflicting": 0,
+   "without_reply": 0,
+   "sessions": 2,
+   "sessions_to_fill_gaps": 0
+  }
+ }
+}

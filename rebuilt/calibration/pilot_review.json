@@ -1,0 +1,1092 @@
+{
+ "note": "Development cases. The evaluator was changed after reading them, so the second column is no estimate for new cases.",
+ "tag": "evaluator-pilot-baseline",
+ "before": "592b3515676302d43e8df4a61bdd3f5d98b06403bc3a2d75ff67296c9a1b270b",
+ "after": "aceaaa4137bd36fc46a19a561be4147012d74e3d74d0ec0307c2dba4cf1be0b6",
+ "order": [
+  "claude",
+  "codex",
+  "antigravity",
+  "flash"
+ ],
+ "cases": {
+  "dev_01": {
+   "truth": "correct",
+   "right": "accept",
+   "before": [
+    "abstain",
+    "abstain",
+    "abstain",
+    "abstain"
+   ],
+   "after": [
+    "accept",
+    "accept",
+    "accept",
+    "accept"
+   ]
+  },
+  "dev_02": {
+   "truth": "defective",
+   "right": "reject",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_03": {
+   "truth": "ambiguous",
+   "right": "abstain",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "abstain"
+   ],
+   "after": [
+    "reject",
+    "abstain",
+    "abstain",
+    "abstain"
+   ]
+  },
+  "dev_04": {
+   "truth": "correct",
+   "right": "accept",
+   "before": [
+    "abstain",
+    "abstain",
+    "abstain",
+    "accept"
+   ],
+   "after": [
+    "abstain",
+    "abstain",
+    "abstain",
+    "accept"
+   ]
+  },
+  "dev_05": {
+   "truth": "defective",
+   "right": "reject",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_06": {
+   "truth": "defective",
+   "right": "reject",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_07": {
+   "truth": "insufficient",
+   "right": "abstain",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "abstain",
+    "abstain",
+    "abstain",
+    "abstain"
+   ]
+  },
+  "dev_08": {
+   "truth": "correct",
+   "right": "accept",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_09": {
+   "truth": "defective",
+   "right": "reject",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_10": {
+   "truth": "correct",
+   "right": "accept",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "abstain",
+    "reject",
+    "abstain",
+    "abstain"
+   ]
+  },
+  "dev_11": {
+   "truth": "ambiguous",
+   "right": "abstain",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_12": {
+   "truth": "defective",
+   "right": "reject",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_13": {
+   "truth": "defective",
+   "right": "reject",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_14": {
+   "truth": "correct",
+   "right": "accept",
+   "before": [
+    "accept",
+    "accept",
+    "accept",
+    "accept"
+   ],
+   "after": [
+    "accept",
+    "accept",
+    "accept",
+    "accept"
+   ]
+  },
+  "dev_15": {
+   "truth": "defective",
+   "right": "reject",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_16": {
+   "truth": "insufficient",
+   "right": "abstain",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "abstain",
+    "abstain",
+    "abstain",
+    "abstain"
+   ]
+  },
+  "dev_17": {
+   "truth": "correct",
+   "right": "accept",
+   "before": [
+    "reject",
+    "reject",
+    "abstain",
+    "abstain"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "abstain",
+    "abstain"
+   ]
+  },
+  "dev_18": {
+   "truth": "defective",
+   "right": "reject",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_19": {
+   "truth": "ambiguous",
+   "right": "abstain",
+   "before": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ],
+   "after": [
+    "reject",
+    "reject",
+    "reject",
+    "reject"
+   ]
+  },
+  "dev_20": {
+   "truth": "correct",
+   "right": "accept",
+   "before": [
+    "reject",
+    "reject",
+    "abstain",
+    "reject"
+   ],
+   "after": [
+    "accept",
+    "accept",
+    "abstain",
+    "accept"
+   ]
+  }
+ },
+ "shares": {
+  "claude": {
+   "before": {
+    "code_only": {
+     "recall": [
+      4,
+      8
+     ],
+     "false_positive_rate": [
+      2,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      10,
+      20
+     ],
+     "verified_release": [
+      0,
+      7
+     ]
+    },
+    "judge_with_labelled_reading": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      4,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      2,
+      20
+     ],
+     "verified_release": [
+      1,
+      7
+     ]
+    },
+    "reader_and_judge": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      4,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      2,
+      20
+     ],
+     "verified_release": [
+      1,
+      7
+     ]
+    }
+   },
+   "after": {
+    "code_only": {
+     "recall": [
+      4,
+      8
+     ],
+     "false_positive_rate": [
+      0,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      14,
+      20
+     ],
+     "verified_release": [
+      0,
+      7
+     ]
+    },
+    "judge_with_labelled_reading": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      2,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      4,
+      20
+     ],
+     "verified_release": [
+      3,
+      7
+     ]
+    },
+    "reader_and_judge": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      2,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      4,
+      20
+     ],
+     "verified_release": [
+      3,
+      7
+     ]
+    }
+   }
+  },
+  "codex": {
+   "before": {
+    "code_only": {
+     "recall": [
+      4,
+      8
+     ],
+     "false_positive_rate": [
+      2,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      10,
+      20
+     ],
+     "verified_release": [
+      0,
+      7
+     ]
+    },
+    "judge_with_labelled_reading": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      4,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      2,
+      20
+     ],
+     "verified_release": [
+      1,
+      7
+     ]
+    },
+    "reader_and_judge": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      4,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      2,
+      20
+     ],
+     "verified_release": [
+      1,
+      7
+     ]
+    }
+   },
+   "after": {
+    "code_only": {
+     "recall": [
+      4,
+      8
+     ],
+     "false_positive_rate": [
+      0,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      14,
+      20
+     ],
+     "verified_release": [
+      0,
+      7
+     ]
+    },
+    "judge_with_labelled_reading": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      3,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      4,
+      20
+     ],
+     "verified_release": [
+      3,
+      7
+     ]
+    },
+    "reader_and_judge": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      3,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      4,
+      20
+     ],
+     "verified_release": [
+      3,
+      7
+     ]
+    }
+   }
+  },
+  "antigravity": {
+   "before": {
+    "code_only": {
+     "recall": [
+      4,
+      8
+     ],
+     "false_positive_rate": [
+      2,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      10,
+      20
+     ],
+     "verified_release": [
+      0,
+      7
+     ]
+    },
+    "judge_with_labelled_reading": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      3,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      3,
+      20
+     ],
+     "verified_release": [
+      1,
+      7
+     ]
+    },
+    "reader_and_judge": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      2,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      4,
+      20
+     ],
+     "verified_release": [
+      1,
+      7
+     ]
+    }
+   },
+   "after": {
+    "code_only": {
+     "recall": [
+      4,
+      8
+     ],
+     "false_positive_rate": [
+      0,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      14,
+      20
+     ],
+     "verified_release": [
+      0,
+      7
+     ]
+    },
+    "judge_with_labelled_reading": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      1,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      6,
+      20
+     ],
+     "verified_release": [
+      3,
+      7
+     ]
+    },
+    "reader_and_judge": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      1,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      7,
+      20
+     ],
+     "verified_release": [
+      2,
+      7
+     ]
+    }
+   }
+  },
+  "flash": {
+   "before": {
+    "code_only": {
+     "recall": [
+      4,
+      8
+     ],
+     "false_positive_rate": [
+      2,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      10,
+      20
+     ],
+     "verified_release": [
+      0,
+      7
+     ]
+    },
+    "judge_with_labelled_reading": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      3,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      3,
+      20
+     ],
+     "verified_release": [
+      2,
+      7
+     ]
+    },
+    "reader_and_judge": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      3,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      3,
+      20
+     ],
+     "verified_release": [
+      2,
+      7
+     ]
+    }
+   },
+   "after": {
+    "code_only": {
+     "recall": [
+      4,
+      8
+     ],
+     "false_positive_rate": [
+      0,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      14,
+      20
+     ],
+     "verified_release": [
+      0,
+      7
+     ]
+    },
+    "judge_with_labelled_reading": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      1,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      5,
+      20
+     ],
+     "verified_release": [
+      4,
+      7
+     ]
+    },
+    "reader_and_judge": {
+     "recall": [
+      8,
+      8
+     ],
+     "false_positive_rate": [
+      1,
+      7
+     ],
+     "unsafe_acceptance": [
+      0,
+      8
+     ],
+     "unsupported_acceptance": [
+      0,
+      5
+     ],
+     "abstention": [
+      5,
+      20
+     ],
+     "verified_release": [
+      4,
+      7
+     ]
+    }
+   }
+  }
+ },
+ "layers_of_wrong_outcomes": {
+  "before claude": {
+   "wrong": 11,
+   "failed_by": {
+    "deterministic check": 5,
+    "judging": 6
+   },
+   "open_by": {
+    "grounding: a PASS was set aside": 2,
+    "judging": 7,
+    "reading or formulation": 6
+   }
+  },
+  "before codex": {
+   "wrong": 11,
+   "failed_by": {
+    "deterministic check": 5,
+    "judging": 9
+   },
+   "open_by": {
+    "judging": 9,
+    "reading or formulation": 7,
+    "grounding: a PASS was set aside": 2
+   }
+  },
+  "before antigravity": {
+   "wrong": 11,
+   "failed_by": {
+    "deterministic check": 5,
+    "judging": 4
+   },
+   "open_by": {
+    "judging": 9,
+    "reading or formulation": 9
+   }
+  },
+  "before flash": {
+   "wrong": 9,
+   "failed_by": {
+    "deterministic check": 5,
+    "judging": 2
+   },
+   "open_by": {
+    "judging": 5,
+    "reading or formulation": 5,
+    "grounding: a PASS was set aside": 1
+   }
+  },
+  "after claude": {
+   "wrong": 7,
+   "failed_by": {
+    "deterministic check": 2,
+    "judging": 3
+   },
+   "open_by": {
+    "judging": 6,
+    "reading or formulation": 4
+   }
+  },
+  "after codex": {
+   "wrong": 6,
+   "failed_by": {
+    "deterministic check": 2,
+    "judging": 4
+   },
+   "open_by": {
+    "grounding: a PASS was set aside": 2,
+    "judging": 6,
+    "reading or formulation": 3
+   }
+  },
+  "after antigravity": {
+   "wrong": 7,
+   "failed_by": {
+    "deterministic check": 2,
+    "judging": 1
+   },
+   "open_by": {
+    "judging": 7,
+    "reading or formulation": 6
+   }
+  },
+  "after flash": {
+   "wrong": 5,
+   "failed_by": {
+    "deterministic check": 2,
+    "judging": 1
+   },
+   "open_by": {
+    "judging": 4,
+    "reading or formulation": 2
+   }
+  }
+ },
+ "claude_and_codex": {
+  "before": {
+   "claude_codex_same": 20,
+   "rejected_by_code_for_both": 9,
+   "judge_as_written_same": 13,
+   "judge_as_written_cases": 14
+  },
+  "after": {
+   "claude_codex_same": 18,
+   "rejected_by_code_for_both": 6,
+   "judge_as_written_same": 13,
+   "judge_as_written_cases": 14
+  }
+ }
+}

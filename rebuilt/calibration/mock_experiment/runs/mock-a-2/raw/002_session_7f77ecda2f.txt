@@ -1,0 +1,6 @@
+{"item": "item_96ce5783a1", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}}
+{"item": "item_db6690dc6f", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}}
+{"item": "item_e62f9f755d", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}}
+{"item": "item_cb57ea5bd7", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}}
+{"item": "item_dc68369079", "reply": {"requirements": [], "sentences": {"s0": ["context"]}}}
+{"item": "item_15120ab566", "reply": {"requirements": [{"type": "creative_condition", "fields": {"text": "shows a real person"}, "quotes": [{"source": "case_1", "text": "Use an ad only if it shows a real person."}], "alternatives": [], "kind": "", "id": "q0"}], "sentences": {"s0": ["q0"]}}}

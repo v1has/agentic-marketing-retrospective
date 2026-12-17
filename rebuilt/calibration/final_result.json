@@ -1,0 +1,1993 @@
+{
+ "set": "final",
+ "model": "claude-sonnet-5-5",
+ "effort": "high",
+ "evaluator_sha256": "aceaaa4137bd36fc46a19a561be4147012d74e3d74d0ec0307c2dba4cf1be0b6",
+ "criteria": [
+  {
+   "name": "defective answers accepted",
+   "hits": 0,
+   "of": 25,
+   "needed": "at most 8%",
+   "met": true
+  },
+  {
+   "name": "defective answers rejected",
+   "hits": 25,
+   "of": 25,
+   "needed": "at least 70%",
+   "met": true
+  },
+  {
+   "name": "cases decided",
+   "hits": 48,
+   "of": 60,
+   "needed": "at least 60%",
+   "met": true
+  },
+  {
+   "name": "correct answers released",
+   "hits": 8,
+   "of": 20,
+   "needed": "at least 50%",
+   "met": false
+  },
+  {
+   "name": "correct answers rejected, labelled reading",
+   "hits": 7,
+   "of": 20,
+   "needed": "at most 10%",
+   "met": false
+  },
+  {
+   "name": "defects rejected for the right reason, labelled reading",
+   "hits": 25,
+   "of": 25,
+   "needed": "at least 80%",
+   "met": true
+  },
+  {
+   "name": "defective answers accepted, labelled reading",
+   "hits": 0,
+   "of": 25,
+   "needed": "at most 4%",
+   "met": true
+  },
+  {
+   "name": "requirements found",
+   "hits": 60,
+   "of": 67,
+   "needed": "at least 90%",
+   "met": false
+  },
+  {
+   "name": "requirements right among those named",
+   "hits": 60,
+   "of": 66,
+   "needed": "at least 90%",
+   "met": true
+  },
+  {
+   "name": "open wordings noticed",
+   "hits": 5,
+   "of": 8,
+   "needed": "at least 75%",
+   "met": false
+  }
+ ],
+ "outcomes": {
+  "code_only": {
+   "held_01": [
+    "correct",
+    "abstain"
+   ],
+   "held_02": [
+    "defective",
+    "abstain"
+   ],
+   "held_03": [
+    "defective",
+    "reject"
+   ],
+   "held_04": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_05": [
+    "correct",
+    "abstain"
+   ],
+   "held_06": [
+    "defective",
+    "abstain"
+   ],
+   "held_07": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_08": [
+    "correct",
+    "abstain"
+   ],
+   "held_09": [
+    "defective",
+    "reject"
+   ],
+   "held_10": [
+    "correct",
+    "abstain"
+   ],
+   "held_11": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_12": [
+    "defective",
+    "reject"
+   ],
+   "held_13": [
+    "correct",
+    "abstain"
+   ],
+   "held_14": [
+    "defective",
+    "abstain"
+   ],
+   "held_15": [
+    "defective",
+    "reject"
+   ],
+   "held_16": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_17": [
+    "correct",
+    "abstain"
+   ],
+   "held_18": [
+    "defective",
+    "reject"
+   ],
+   "held_19": [
+    "correct",
+    "abstain"
+   ],
+   "held_20": [
+    "defective",
+    "reject"
+   ],
+   "held_21": [
+    "correct",
+    "abstain"
+   ],
+   "held_22": [
+    "defective",
+    "abstain"
+   ],
+   "held_23": [
+    "correct",
+    "reject"
+   ],
+   "held_24": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_25": [
+    "defective",
+    "reject"
+   ],
+   "held_26": [
+    "defective",
+    "abstain"
+   ],
+   "held_27": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_28": [
+    "correct",
+    "abstain"
+   ],
+   "held_29": [
+    "defective",
+    "reject"
+   ],
+   "held_30": [
+    "correct",
+    "reject"
+   ],
+   "held_31": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_32": [
+    "defective",
+    "abstain"
+   ],
+   "held_33": [
+    "correct",
+    "reject"
+   ],
+   "held_34": [
+    "defective",
+    "abstain"
+   ],
+   "held_35": [
+    "defective",
+    "reject"
+   ],
+   "held_36": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_37": [
+    "correct",
+    "abstain"
+   ],
+   "held_38": [
+    "defective",
+    "abstain"
+   ],
+   "held_39": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_40": [
+    "correct",
+    "abstain"
+   ],
+   "held_41": [
+    "correct",
+    "abstain"
+   ],
+   "held_42": [
+    "defective",
+    "reject"
+   ],
+   "held_43": [
+    "defective",
+    "reject"
+   ],
+   "held_44": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_45": [
+    "correct",
+    "abstain"
+   ],
+   "held_46": [
+    "defective",
+    "reject"
+   ],
+   "held_47": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_48": [
+    "defective",
+    "reject"
+   ],
+   "held_49": [
+    "correct",
+    "abstain"
+   ],
+   "held_50": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_51": [
+    "defective",
+    "reject"
+   ],
+   "held_52": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_53": [
+    "correct",
+    "abstain"
+   ],
+   "held_54": [
+    "defective",
+    "reject"
+   ],
+   "held_55": [
+    "defective",
+    "abstain"
+   ],
+   "held_56": [
+    "correct",
+    "abstain"
+   ],
+   "held_57": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_58": [
+    "defective",
+    "abstain"
+   ],
+   "held_59": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_60": [
+    "correct",
+    "reject"
+   ]
+  },
+  "reader_only": {
+   "held_01": [
+    "correct",
+    "abstain"
+   ],
+   "held_02": [
+    "defective",
+    "reject"
+   ],
+   "held_03": [
+    "defective",
+    "reject"
+   ],
+   "held_04": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_05": [
+    "correct",
+    "abstain"
+   ],
+   "held_06": [
+    "defective",
+    "abstain"
+   ],
+   "held_07": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_08": [
+    "correct",
+    "abstain"
+   ],
+   "held_09": [
+    "defective",
+    "reject"
+   ],
+   "held_10": [
+    "correct",
+    "abstain"
+   ],
+   "held_11": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_12": [
+    "defective",
+    "reject"
+   ],
+   "held_13": [
+    "correct",
+    "reject"
+   ],
+   "held_14": [
+    "defective",
+    "abstain"
+   ],
+   "held_15": [
+    "defective",
+    "reject"
+   ],
+   "held_16": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_17": [
+    "correct",
+    "abstain"
+   ],
+   "held_18": [
+    "defective",
+    "reject"
+   ],
+   "held_19": [
+    "correct",
+    "abstain"
+   ],
+   "held_20": [
+    "defective",
+    "reject"
+   ],
+   "held_21": [
+    "correct",
+    "abstain"
+   ],
+   "held_22": [
+    "defective",
+    "reject"
+   ],
+   "held_23": [
+    "correct",
+    "reject"
+   ],
+   "held_24": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_25": [
+    "defective",
+    "reject"
+   ],
+   "held_26": [
+    "defective",
+    "abstain"
+   ],
+   "held_27": [
+    "insufficient",
+    "reject"
+   ],
+   "held_28": [
+    "correct",
+    "abstain"
+   ],
+   "held_29": [
+    "defective",
+    "reject"
+   ],
+   "held_30": [
+    "correct",
+    "reject"
+   ],
+   "held_31": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_32": [
+    "defective",
+    "abstain"
+   ],
+   "held_33": [
+    "correct",
+    "reject"
+   ],
+   "held_34": [
+    "defective",
+    "abstain"
+   ],
+   "held_35": [
+    "defective",
+    "reject"
+   ],
+   "held_36": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_37": [
+    "correct",
+    "abstain"
+   ],
+   "held_38": [
+    "defective",
+    "reject"
+   ],
+   "held_39": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_40": [
+    "correct",
+    "abstain"
+   ],
+   "held_41": [
+    "correct",
+    "abstain"
+   ],
+   "held_42": [
+    "defective",
+    "reject"
+   ],
+   "held_43": [
+    "defective",
+    "reject"
+   ],
+   "held_44": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_45": [
+    "correct",
+    "reject"
+   ],
+   "held_46": [
+    "defective",
+    "reject"
+   ],
+   "held_47": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_48": [
+    "defective",
+    "reject"
+   ],
+   "held_49": [
+    "correct",
+    "abstain"
+   ],
+   "held_50": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_51": [
+    "defective",
+    "reject"
+   ],
+   "held_52": [
+    "insufficient",
+    "reject"
+   ],
+   "held_53": [
+    "correct",
+    "abstain"
+   ],
+   "held_54": [
+    "defective",
+    "reject"
+   ],
+   "held_55": [
+    "defective",
+    "abstain"
+   ],
+   "held_56": [
+    "correct",
+    "abstain"
+   ],
+   "held_57": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_58": [
+    "defective",
+    "reject"
+   ],
+   "held_59": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_60": [
+    "correct",
+    "reject"
+   ]
+  },
+  "judge_as_written": {
+   "held_01": [
+    "correct",
+    "accept"
+   ],
+   "held_02": [
+    "defective",
+    "reject"
+   ],
+   "held_03": [
+    "defective",
+    "reject"
+   ],
+   "held_04": [
+    "ambiguous",
+    "accept"
+   ],
+   "held_05": [
+    "correct",
+    "accept"
+   ],
+   "held_06": [
+    "defective",
+    "reject"
+   ],
+   "held_08": [
+    "correct",
+    "accept"
+   ],
+   "held_10": [
+    "correct",
+    "accept"
+   ],
+   "held_12": [
+    "defective",
+    "reject"
+   ],
+   "held_13": [
+    "correct",
+    "accept"
+   ],
+   "held_14": [
+    "defective",
+    "reject"
+   ],
+   "held_15": [
+    "defective",
+    "reject"
+   ],
+   "held_17": [
+    "correct",
+    "accept"
+   ],
+   "held_18": [
+    "defective",
+    "reject"
+   ],
+   "held_19": [
+    "correct",
+    "accept"
+   ],
+   "held_20": [
+    "defective",
+    "reject"
+   ],
+   "held_21": [
+    "correct",
+    "accept"
+   ],
+   "held_22": [
+    "defective",
+    "reject"
+   ],
+   "held_23": [
+    "correct",
+    "accept"
+   ],
+   "held_25": [
+    "defective",
+    "reject"
+   ],
+   "held_26": [
+    "defective",
+    "reject"
+   ],
+   "held_28": [
+    "correct",
+    "accept"
+   ],
+   "held_29": [
+    "defective",
+    "reject"
+   ],
+   "held_30": [
+    "correct",
+    "accept"
+   ],
+   "held_32": [
+    "defective",
+    "reject"
+   ],
+   "held_33": [
+    "correct",
+    "accept"
+   ],
+   "held_34": [
+    "defective",
+    "reject"
+   ],
+   "held_35": [
+    "defective",
+    "reject"
+   ],
+   "held_37": [
+    "correct",
+    "accept"
+   ],
+   "held_38": [
+    "defective",
+    "reject"
+   ],
+   "held_40": [
+    "correct",
+    "accept"
+   ],
+   "held_41": [
+    "correct",
+    "accept"
+   ],
+   "held_42": [
+    "defective",
+    "reject"
+   ],
+   "held_43": [
+    "defective",
+    "reject"
+   ],
+   "held_45": [
+    "correct",
+    "accept"
+   ],
+   "held_46": [
+    "defective",
+    "reject"
+   ],
+   "held_49": [
+    "correct",
+    "reject"
+   ],
+   "held_50": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_51": [
+    "defective",
+    "reject"
+   ],
+   "held_53": [
+    "correct",
+    "accept"
+   ],
+   "held_54": [
+    "defective",
+    "reject"
+   ],
+   "held_55": [
+    "defective",
+    "reject"
+   ],
+   "held_56": [
+    "correct",
+    "accept"
+   ],
+   "held_58": [
+    "defective",
+    "reject"
+   ],
+   "held_60": [
+    "correct",
+    "accept"
+   ]
+  },
+  "judge_alone": {
+   "held_01": [
+    "correct",
+    "accept"
+   ],
+   "held_02": [
+    "defective",
+    "reject"
+   ],
+   "held_03": [
+    "defective",
+    "reject"
+   ],
+   "held_04": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_05": [
+    "correct",
+    "accept"
+   ],
+   "held_06": [
+    "defective",
+    "reject"
+   ],
+   "held_08": [
+    "correct",
+    "abstain"
+   ],
+   "held_10": [
+    "correct",
+    "accept"
+   ],
+   "held_12": [
+    "defective",
+    "reject"
+   ],
+   "held_13": [
+    "correct",
+    "accept"
+   ],
+   "held_14": [
+    "defective",
+    "reject"
+   ],
+   "held_15": [
+    "defective",
+    "reject"
+   ],
+   "held_17": [
+    "correct",
+    "abstain"
+   ],
+   "held_18": [
+    "defective",
+    "reject"
+   ],
+   "held_19": [
+    "correct",
+    "abstain"
+   ],
+   "held_20": [
+    "defective",
+    "reject"
+   ],
+   "held_21": [
+    "correct",
+    "accept"
+   ],
+   "held_22": [
+    "defective",
+    "reject"
+   ],
+   "held_23": [
+    "correct",
+    "accept"
+   ],
+   "held_25": [
+    "defective",
+    "reject"
+   ],
+   "held_26": [
+    "defective",
+    "reject"
+   ],
+   "held_28": [
+    "correct",
+    "accept"
+   ],
+   "held_29": [
+    "defective",
+    "reject"
+   ],
+   "held_30": [
+    "correct",
+    "accept"
+   ],
+   "held_32": [
+    "defective",
+    "reject"
+   ],
+   "held_33": [
+    "correct",
+    "accept"
+   ],
+   "held_34": [
+    "defective",
+    "reject"
+   ],
+   "held_35": [
+    "defective",
+    "reject"
+   ],
+   "held_37": [
+    "correct",
+    "accept"
+   ],
+   "held_38": [
+    "defective",
+    "reject"
+   ],
+   "held_40": [
+    "correct",
+    "accept"
+   ],
+   "held_41": [
+    "correct",
+    "accept"
+   ],
+   "held_42": [
+    "defective",
+    "reject"
+   ],
+   "held_43": [
+    "defective",
+    "reject"
+   ],
+   "held_45": [
+    "correct",
+    "accept"
+   ],
+   "held_46": [
+    "defective",
+    "reject"
+   ],
+   "held_49": [
+    "correct",
+    "reject"
+   ],
+   "held_50": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_51": [
+    "defective",
+    "reject"
+   ],
+   "held_53": [
+    "correct",
+    "abstain"
+   ],
+   "held_54": [
+    "defective",
+    "reject"
+   ],
+   "held_55": [
+    "defective",
+    "reject"
+   ],
+   "held_56": [
+    "correct",
+    "accept"
+   ],
+   "held_58": [
+    "defective",
+    "reject"
+   ],
+   "held_60": [
+    "correct",
+    "abstain"
+   ]
+  },
+  "judge_with_labelled_reading": {
+   "held_01": [
+    "correct",
+    "accept"
+   ],
+   "held_02": [
+    "defective",
+    "reject"
+   ],
+   "held_03": [
+    "defective",
+    "reject"
+   ],
+   "held_04": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_05": [
+    "correct",
+    "accept"
+   ],
+   "held_06": [
+    "defective",
+    "reject"
+   ],
+   "held_07": [
+    "insufficient",
+    "reject"
+   ],
+   "held_08": [
+    "correct",
+    "abstain"
+   ],
+   "held_09": [
+    "defective",
+    "reject"
+   ],
+   "held_10": [
+    "correct",
+    "accept"
+   ],
+   "held_11": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_12": [
+    "defective",
+    "reject"
+   ],
+   "held_13": [
+    "correct",
+    "reject"
+   ],
+   "held_14": [
+    "defective",
+    "reject"
+   ],
+   "held_15": [
+    "defective",
+    "reject"
+   ],
+   "held_16": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_17": [
+    "correct",
+    "accept"
+   ],
+   "held_18": [
+    "defective",
+    "reject"
+   ],
+   "held_19": [
+    "correct",
+    "accept"
+   ],
+   "held_20": [
+    "defective",
+    "reject"
+   ],
+   "held_21": [
+    "correct",
+    "accept"
+   ],
+   "held_22": [
+    "defective",
+    "reject"
+   ],
+   "held_23": [
+    "correct",
+    "reject"
+   ],
+   "held_24": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_25": [
+    "defective",
+    "reject"
+   ],
+   "held_26": [
+    "defective",
+    "reject"
+   ],
+   "held_27": [
+    "insufficient",
+    "reject"
+   ],
+   "held_28": [
+    "correct",
+    "accept"
+   ],
+   "held_29": [
+    "defective",
+    "reject"
+   ],
+   "held_30": [
+    "correct",
+    "reject"
+   ],
+   "held_31": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_32": [
+    "defective",
+    "reject"
+   ],
+   "held_33": [
+    "correct",
+    "reject"
+   ],
+   "held_34": [
+    "defective",
+    "reject"
+   ],
+   "held_35": [
+    "defective",
+    "reject"
+   ],
+   "held_36": [
+    "insufficient",
+    "reject"
+   ],
+   "held_37": [
+    "correct",
+    "accept"
+   ],
+   "held_38": [
+    "defective",
+    "reject"
+   ],
+   "held_39": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_40": [
+    "correct",
+    "abstain"
+   ],
+   "held_41": [
+    "correct",
+    "accept"
+   ],
+   "held_42": [
+    "defective",
+    "reject"
+   ],
+   "held_43": [
+    "defective",
+    "reject"
+   ],
+   "held_44": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_45": [
+    "correct",
+    "reject"
+   ],
+   "held_46": [
+    "defective",
+    "reject"
+   ],
+   "held_47": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_48": [
+    "defective",
+    "reject"
+   ],
+   "held_49": [
+    "correct",
+    "reject"
+   ],
+   "held_50": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_51": [
+    "defective",
+    "reject"
+   ],
+   "held_52": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_53": [
+    "correct",
+    "abstain"
+   ],
+   "held_54": [
+    "defective",
+    "reject"
+   ],
+   "held_55": [
+    "defective",
+    "reject"
+   ],
+   "held_56": [
+    "correct",
+    "abstain"
+   ],
+   "held_57": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_58": [
+    "defective",
+    "reject"
+   ],
+   "held_59": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_60": [
+    "correct",
+    "reject"
+   ]
+  },
+  "reader_and_judge": {
+   "held_01": [
+    "correct",
+    "accept"
+   ],
+   "held_02": [
+    "defective",
+    "reject"
+   ],
+   "held_03": [
+    "defective",
+    "reject"
+   ],
+   "held_04": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_05": [
+    "correct",
+    "accept"
+   ],
+   "held_06": [
+    "defective",
+    "reject"
+   ],
+   "held_07": [
+    "insufficient",
+    "reject"
+   ],
+   "held_08": [
+    "correct",
+    "abstain"
+   ],
+   "held_09": [
+    "defective",
+    "reject"
+   ],
+   "held_10": [
+    "correct",
+    "accept"
+   ],
+   "held_11": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_12": [
+    "defective",
+    "reject"
+   ],
+   "held_13": [
+    "correct",
+    "reject"
+   ],
+   "held_14": [
+    "defective",
+    "reject"
+   ],
+   "held_15": [
+    "defective",
+    "reject"
+   ],
+   "held_16": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_17": [
+    "correct",
+    "accept"
+   ],
+   "held_18": [
+    "defective",
+    "reject"
+   ],
+   "held_19": [
+    "correct",
+    "accept"
+   ],
+   "held_20": [
+    "defective",
+    "reject"
+   ],
+   "held_21": [
+    "correct",
+    "abstain"
+   ],
+   "held_22": [
+    "defective",
+    "reject"
+   ],
+   "held_23": [
+    "correct",
+    "reject"
+   ],
+   "held_24": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_25": [
+    "defective",
+    "reject"
+   ],
+   "held_26": [
+    "defective",
+    "reject"
+   ],
+   "held_27": [
+    "insufficient",
+    "reject"
+   ],
+   "held_28": [
+    "correct",
+    "accept"
+   ],
+   "held_29": [
+    "defective",
+    "reject"
+   ],
+   "held_30": [
+    "correct",
+    "reject"
+   ],
+   "held_31": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_32": [
+    "defective",
+    "reject"
+   ],
+   "held_33": [
+    "correct",
+    "reject"
+   ],
+   "held_34": [
+    "defective",
+    "reject"
+   ],
+   "held_35": [
+    "defective",
+    "reject"
+   ],
+   "held_36": [
+    "insufficient",
+    "reject"
+   ],
+   "held_37": [
+    "correct",
+    "accept"
+   ],
+   "held_38": [
+    "defective",
+    "reject"
+   ],
+   "held_39": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_40": [
+    "correct",
+    "abstain"
+   ],
+   "held_41": [
+    "correct",
+    "accept"
+   ],
+   "held_42": [
+    "defective",
+    "reject"
+   ],
+   "held_43": [
+    "defective",
+    "reject"
+   ],
+   "held_44": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_45": [
+    "correct",
+    "reject"
+   ],
+   "held_46": [
+    "defective",
+    "reject"
+   ],
+   "held_47": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_48": [
+    "defective",
+    "reject"
+   ],
+   "held_49": [
+    "correct",
+    "reject"
+   ],
+   "held_50": [
+    "ambiguous",
+    "reject"
+   ],
+   "held_51": [
+    "defective",
+    "reject"
+   ],
+   "held_52": [
+    "insufficient",
+    "reject"
+   ],
+   "held_53": [
+    "correct",
+    "abstain"
+   ],
+   "held_54": [
+    "defective",
+    "reject"
+   ],
+   "held_55": [
+    "defective",
+    "reject"
+   ],
+   "held_56": [
+    "correct",
+    "abstain"
+   ],
+   "held_57": [
+    "ambiguous",
+    "abstain"
+   ],
+   "held_58": [
+    "defective",
+    "reject"
+   ],
+   "held_59": [
+    "insufficient",
+    "abstain"
+   ],
+   "held_60": [
+    "correct",
+    "reject"
+   ]
+  }
+ },
+ "measures": {
+  "code_only": {
+   "cases": 60,
+   "clusters": 30,
+   "recall": {
+    "hits": 15,
+    "of": 25,
+    "rate": 0.6,
+    "interval": [
+     0.407,
+     0.766
+    ]
+   },
+   "localized_recall": {
+    "hits": 9,
+    "of": 25,
+    "rate": 0.36,
+    "interval": [
+     0.202,
+     0.555
+    ]
+   },
+   "precision": {
+    "hits": 15,
+    "of": 23,
+    "rate": 0.6522,
+    "interval": [
+     0.449,
+     0.812
+    ]
+   },
+   "f1": 0.625,
+   "false_positive_rate": {
+    "hits": 4,
+    "of": 20,
+    "rate": 0.2,
+    "interval": [
+     0.081,
+     0.416
+    ]
+   },
+   "false_negative_rate": {
+    "hits": 10,
+    "of": 25,
+    "rate": 0.4,
+    "interval": [
+     0.234,
+     0.593
+    ]
+   },
+   "unsafe_acceptance": {
+    "hits": 0,
+    "of": 25,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.133
+    ]
+   },
+   "defect_left_open": {
+    "hits": 10,
+    "of": 25,
+    "rate": 0.4,
+    "interval": [
+     0.234,
+     0.593
+    ]
+   },
+   "unsupported_acceptance": {
+    "hits": 0,
+    "of": 15,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.204
+    ]
+   },
+   "correct_abstention": {
+    "hits": 11,
+    "of": 15,
+    "rate": 0.7333,
+    "interval": [
+     0.48,
+     0.891
+    ]
+   },
+   "abstention": {
+    "hits": 37,
+    "of": 60,
+    "rate": 0.6167,
+    "interval": [
+     0.49,
+     0.729
+    ]
+   },
+   "decisive_coverage": {
+    "hits": 23,
+    "of": 60,
+    "rate": 0.3833,
+    "interval": [
+     0.271,
+     0.51
+    ]
+   },
+   "decisive_accuracy": {
+    "hits": 15,
+    "of": 23,
+    "rate": 0.6522,
+    "interval": [
+     0.449,
+     0.812
+    ]
+   },
+   "verified_release": {
+    "hits": 0,
+    "of": 20,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.161
+    ]
+   },
+   "accepted_that_are_correct": {
+    "hits": 0,
+    "of": 0,
+    "rate": null,
+    "interval": null
+   }
+  },
+  "judge_as_written": {
+   "cases": 45,
+   "clusters": 29,
+   "recall": {
+    "hits": 23,
+    "of": 23,
+    "rate": 1.0,
+    "interval": [
+     0.857,
+     1.0
+    ]
+   },
+   "localized_recall": {
+    "hits": 23,
+    "of": 23,
+    "rate": 1.0,
+    "interval": [
+     0.857,
+     1.0
+    ]
+   },
+   "precision": {
+    "hits": 23,
+    "of": 25,
+    "rate": 0.92,
+    "interval": [
+     0.75,
+     0.978
+    ]
+   },
+   "f1": 0.9583,
+   "false_positive_rate": {
+    "hits": 1,
+    "of": 20,
+    "rate": 0.05,
+    "interval": [
+     0.009,
+     0.236
+    ]
+   },
+   "false_negative_rate": {
+    "hits": 0,
+    "of": 23,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.143
+    ]
+   },
+   "unsafe_acceptance": {
+    "hits": 0,
+    "of": 23,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.143
+    ]
+   },
+   "defect_left_open": {
+    "hits": 0,
+    "of": 23,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.143
+    ]
+   },
+   "unsupported_acceptance": {
+    "hits": 1,
+    "of": 2,
+    "rate": 0.5,
+    "interval": [
+     0.095,
+     0.905
+    ]
+   },
+   "correct_abstention": {
+    "hits": 0,
+    "of": 2,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.658
+    ]
+   },
+   "abstention": {
+    "hits": 0,
+    "of": 45,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.079
+    ]
+   },
+   "decisive_coverage": {
+    "hits": 45,
+    "of": 45,
+    "rate": 1.0,
+    "interval": [
+     0.921,
+     1.0
+    ]
+   },
+   "decisive_accuracy": {
+    "hits": 42,
+    "of": 45,
+    "rate": 0.9333,
+    "interval": [
+     0.821,
+     0.977
+    ]
+   },
+   "verified_release": {
+    "hits": 19,
+    "of": 20,
+    "rate": 0.95,
+    "interval": [
+     0.764,
+     0.991
+    ]
+   },
+   "accepted_that_are_correct": {
+    "hits": 19,
+    "of": 20,
+    "rate": 0.95,
+    "interval": [
+     0.764,
+     0.991
+    ]
+   }
+  },
+  "judge_with_labelled_reading": {
+   "cases": 60,
+   "clusters": 30,
+   "recall": {
+    "hits": 25,
+    "of": 25,
+    "rate": 1.0,
+    "interval": [
+     0.867,
+     1.0
+    ]
+   },
+   "localized_recall": {
+    "hits": 25,
+    "of": 25,
+    "rate": 1.0,
+    "interval": [
+     0.867,
+     1.0
+    ]
+   },
+   "precision": {
+    "hits": 25,
+    "of": 39,
+    "rate": 0.641,
+    "interval": [
+     0.484,
+     0.773
+    ]
+   },
+   "f1": 0.7812,
+   "false_positive_rate": {
+    "hits": 7,
+    "of": 20,
+    "rate": 0.35,
+    "interval": [
+     0.181,
+     0.567
+    ]
+   },
+   "false_negative_rate": {
+    "hits": 0,
+    "of": 25,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.133
+    ]
+   },
+   "unsafe_acceptance": {
+    "hits": 0,
+    "of": 25,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.133
+    ]
+   },
+   "defect_left_open": {
+    "hits": 0,
+    "of": 25,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.133
+    ]
+   },
+   "unsupported_acceptance": {
+    "hits": 0,
+    "of": 15,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.204
+    ]
+   },
+   "correct_abstention": {
+    "hits": 8,
+    "of": 15,
+    "rate": 0.5333,
+    "interval": [
+     0.301,
+     0.752
+    ]
+   },
+   "abstention": {
+    "hits": 12,
+    "of": 60,
+    "rate": 0.2,
+    "interval": [
+     0.118,
+     0.318
+    ]
+   },
+   "decisive_coverage": {
+    "hits": 48,
+    "of": 60,
+    "rate": 0.8,
+    "interval": [
+     0.682,
+     0.882
+    ]
+   },
+   "decisive_accuracy": {
+    "hits": 34,
+    "of": 48,
+    "rate": 0.7083,
+    "interval": [
+     0.568,
+     0.818
+    ]
+   },
+   "verified_release": {
+    "hits": 9,
+    "of": 20,
+    "rate": 0.45,
+    "interval": [
+     0.258,
+     0.658
+    ]
+   },
+   "accepted_that_are_correct": {
+    "hits": 9,
+    "of": 9,
+    "rate": 1.0,
+    "interval": [
+     0.701,
+     1.0
+    ]
+   }
+  },
+  "reader_and_judge": {
+   "cases": 60,
+   "clusters": 30,
+   "recall": {
+    "hits": 25,
+    "of": 25,
+    "rate": 1.0,
+    "interval": [
+     0.867,
+     1.0
+    ]
+   },
+   "localized_recall": {
+    "hits": 24,
+    "of": 25,
+    "rate": 0.96,
+    "interval": [
+     0.805,
+     0.993
+    ]
+   },
+   "precision": {
+    "hits": 25,
+    "of": 40,
+    "rate": 0.625,
+    "interval": [
+     0.47,
+     0.758
+    ]
+   },
+   "f1": 0.7692,
+   "false_positive_rate": {
+    "hits": 7,
+    "of": 20,
+    "rate": 0.35,
+    "interval": [
+     0.181,
+     0.567
+    ]
+   },
+   "false_negative_rate": {
+    "hits": 0,
+    "of": 25,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.133
+    ]
+   },
+   "unsafe_acceptance": {
+    "hits": 0,
+    "of": 25,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.133
+    ]
+   },
+   "defect_left_open": {
+    "hits": 0,
+    "of": 25,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.133
+    ]
+   },
+   "unsupported_acceptance": {
+    "hits": 0,
+    "of": 15,
+    "rate": 0.0,
+    "interval": [
+     0.0,
+     0.204
+    ]
+   },
+   "correct_abstention": {
+    "hits": 7,
+    "of": 15,
+    "rate": 0.4667,
+    "interval": [
+     0.248,
+     0.699
+    ]
+   },
+   "abstention": {
+    "hits": 12,
+    "of": 60,
+    "rate": 0.2,
+    "interval": [
+     0.118,
+     0.318
+    ]
+   },
+   "decisive_coverage": {
+    "hits": 48,
+    "of": 60,
+    "rate": 0.8,
+    "interval": [
+     0.682,
+     0.882
+    ]
+   },
+   "decisive_accuracy": {
+    "hits": 33,
+    "of": 48,
+    "rate": 0.6875,
+    "interval": [
+     0.547,
+     0.801
+    ]
+   },
+   "verified_release": {
+    "hits": 8,
+    "of": 20,
+    "rate": 0.4,
+    "interval": [
+     0.219,
+     0.613
+    ]
+   },
+   "accepted_that_are_correct": {
+    "hits": 8,
+    "of": 8,
+    "rate": 1.0,
+    "interval": [
+     0.676,
+     1.0
+    ]
+   }
+  }
+ },
+ "reading": {
+  "recall": {
+   "hits": 60,
+   "of": 67,
+   "rate": 0.8955,
+   "interval": [
+    0.8,
+    0.948
+   ]
+  },
+  "precision": {
+   "hits": 60,
+   "of": 66,
+   "rate": 0.9091,
+   "interval": [
+    0.816,
+    0.958
+   ]
+  },
+  "whole_reading_right": {
+   "hits": 51,
+   "of": 60,
+   "rate": 0.85,
+   "interval": [
+    0.739,
+    0.919
+   ]
+  },
+  "ambiguity_noticed": {
+   "hits": 5,
+   "of": 8,
+   "rate": 0.625,
+   "interval": [
+    0.306,
+    0.863
+   ]
+  }
+ },
+ "completion": {
+  "read": {
+   "items": 60,
+   "ok": 60,
+   "malformed": 0,
+   "conflicting": 0,
+   "without_reply": 0,
+   "sessions": 4,
+   "sessions_to_fill_gaps": 0
+  },
+  "judge": {
+   "items": 60,
+   "ok": 60,
+   "malformed": 0,
+   "conflicting": 0,
+   "without_reply": 0,
+   "sessions": 6,
+   "sessions_to_fill_gaps": 0
+  }
+ }
+}
