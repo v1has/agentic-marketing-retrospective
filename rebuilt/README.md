@@ -10,7 +10,7 @@
 
 The old solver is still the default. The exact path has never run with a live model. `validate.py` keeps the private paths of the original machine because its hash is part of the freeze.
 
-Copied from commit `78570b8e3cdf5ea6b83a4e57aeb6e8e43a8a0908` of the private working repository. Files are byte-identical unless marked.
+Copied from commit `f106b7d94a6eeed2e94bd446693736d49c1f60e1` of the private working repository. Files are byte-identical unless marked.
 
 **Changed:** `agent/test_core.py`, `calibration/test_calibration.py`. Example sentences from challenge requests were paraphrased, and four tests that need the organizer’s data were removed.
 

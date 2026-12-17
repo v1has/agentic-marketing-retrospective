@@ -4,7 +4,7 @@
 
 An interactive engineering retrospective on my HackerRank Orchestrate submission: what an audit found, how the agent was rebuilt, and what testing an LLM-based evaluator showed.
 
-**Showcase:** *link follows after deployment.* To read it now, open [the article](showcase/a-marketing-agent-in-retrospect/index.html) in a browser, or start at the [series page](showcase/index.html). Neither needs a server or an installation.
+**Read it here:** [A Marketing Agent in Retrospect](https://v1has.github.io/agentic-marketing-retrospective/a-marketing-agent-in-retrospect/), part of the series [Beyond the Submission](https://v1has.github.io/agentic-marketing-retrospective/). The pages also open directly from the folder [showcase/](showcase), without a server or an installation.
 
 > This is a technical case study. It is not a product, a production-ready agent or an academic paper.
 
