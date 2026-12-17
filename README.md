@@ -98,3 +98,7 @@ From the top folder, `python -B -X utf8 showcase/export.py --check` recomputes t
 ## How it was made
 
 Claude Code and Codex did much of the engineering and wrote the internal reports. This is an independent project, not affiliated with HackerRank or with the makers of the models.
+
+## Licence
+
+[MIT](LICENSE). The challenge data is not part of this repository and not covered by it.
