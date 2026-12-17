@@ -1,0 +1,2 @@
+# Hashes in the freeze files are taken over exact bytes.
+* -text

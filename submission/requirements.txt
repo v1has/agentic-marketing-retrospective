@@ -1,0 +1,4 @@
+# A run needs Python 3.12 or later and nothing else.
+# These two are only needed for `python -m agent.media`, which describes new or changed media files.
+opencv-python>=4.10
+numpy>=1.26
