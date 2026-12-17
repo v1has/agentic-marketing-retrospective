@@ -1,10 +1,8 @@
 # A Marketing Agent in Retrospect
 
-**Beyond the Submission, entry 01**
-
 An interactive engineering retrospective on my HackerRank Orchestrate submission: what an audit found, how the agent was rebuilt, and what testing an LLM-based evaluator showed.
 
-**Read it here:** [A Marketing Agent in Retrospect](https://v1has.github.io/agentic-marketing-retrospective/a-marketing-agent-in-retrospect/), part of the series [Beyond the Submission](https://v1has.github.io/agentic-marketing-retrospective/). The pages also open directly from the folder [showcase/](showcase), without a server or an installation.
+**Read the article:** [A Marketing Agent in Retrospect](https://v1has.github.io/beyond-the-submission/a-marketing-agent-in-retrospect/), part of [Beyond the Submission](https://v1has.github.io/beyond-the-submission/). This repository holds the code, the results and the reports behind it. The website itself is in [beyond-the-submission](https://github.com/v1has/beyond-the-submission).
 
 > This is a technical case study. It is not a product, a production-ready agent or an academic paper.
 
@@ -56,7 +54,7 @@ A model may read and write. Only code decides an amount.
 | [rebuilt/](rebuilt/README.md) | The rebuilt agent, optimizer, evaluator and calibration tools |
 | [benchmark_kit/](benchmark_kit/AUTHORING.md) | What the author of the independent cases received |
 | [results/](results) | Recorded results without any case text |
-| [showcase/](showcase) | The website: the series page, the article with its reports, and the scripts that generate its data and check its links |
+| [showcase/](showcase) | The data of the article, and the script that computes it from the results |
 | [docs/](docs) | Methodology and engineering reports |
 
 ## Read more
@@ -80,7 +78,7 @@ Python 3.12 or later, no packages, no key, no network. Run these from the folder
 | `python -B -X utf8 -m unittest optimizer.test_optimizer optimizer.test_adversarial evaluator.test_evaluator evaluator.test_corrections calibration.test_calibration calibration.test_sessions test_validate test_flash_pilot` | The other test suites, about three minutes |
 | `python -B -X utf8 -c "from calibration.cases import evaluator_hash; print(evaluator_hash())"` | The hash of the frozen evaluator, as recorded in [final_freeze.json](rebuilt/calibration/final_freeze.json) |
 
-From the top folder, `python -B -X utf8 showcase/export.py --check` recomputes the data of the website and compares every marked figure in its text.
+From the top folder, `python -B -X utf8 showcase/export.py --check` recomputes the data of the article and compares it with the stored file.
 
 **What cannot be reproduced from here:** the 500 scored answers, the pilot scores, the trial and the held-out validation. They need material that is not published.
 

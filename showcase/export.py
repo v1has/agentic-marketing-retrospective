@@ -1,10 +1,9 @@
-"""Build evidence.js of the first entry from the recorded results and from fresh runs of both solvers and of the evaluator demonstration.
-No network, no model and no private file. Every figure on the page that comes from data goes through here.
+"""Build evidence.js, the data of the article, from the recorded results and from fresh runs of both solvers and of the evaluator demonstration.
+No network, no model and no private file. Every figure in the article that comes from data goes through here.
 
 python -B -X utf8 showcase/export.py            write the file
-python -B -X utf8 showcase/export.py --check    compare it with the stored file and check every marked figure in index.html"""
+python -B -X utf8 showcase/export.py --check    compare it with the stored file"""
 import json
-import re
 import sys
 from fractions import Fraction as F
 from itertools import combinations
@@ -191,36 +190,16 @@ def build():
                 trails=trails(), pilot=pilot(), trial=run('trial')[1], final=final())
 
 
-def look(x, path):
-    for key in path.split('.'):
-        x = x[int(key)] if isinstance(x, list) else x[key]
-    return x
-
-
-def marked(page, data):
-    """Each <x data-fact="path">text</x> must show the recorded value. A measure is shown as `hits of n`."""
-    wrong, n = [], 0
-    for path, text in re.findall(r'data-fact="([^"]+)"[^>]*>([^<]+)<', page):
-        v = look(data, path)
-        want = f"{v['hits']} of {v['of']}" if isinstance(v, dict) else f'{v:,}' if isinstance(v, int) else f'{v:g}' if isinstance(v, float) else str(v)
-        n += 1
-        if text.strip() != want:
-            wrong.append((path, text, want))
-    return n, wrong
-
-
 def main():
-    data, target = json.loads(json.dumps(build())), HERE / ENTRY / 'evidence.js'
+    data, target = json.loads(json.dumps(build())), (HERE / ENTRY if (HERE / ENTRY).is_dir() else HERE) / 'evidence.js'
     text = 'window.EVIDENCE = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
     if '--check' not in sys.argv:
         target.write_text(text, encoding='utf-8', newline='\n')
         print(f'{target.name}: {len(text):,} characters')
         return 0
     same = target.read_text(encoding='utf-8') == text
-    n, wrong = marked((HERE / ENTRY / 'index.html').read_text(encoding='utf-8'), data)
     print('stored data equal a fresh export:', same)
-    print(f'{n} marked figures in the page, {len(wrong)} wrong', *wrong, sep='\n')
-    return 0 if same and n and not wrong else 1
+    return 0 if same else 1
 
 
 if __name__ == '__main__':

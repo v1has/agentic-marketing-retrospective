@@ -1,5 +1,5 @@
-# Publishes the folder showcase/ to GitHub Pages. Starts only by hand: Actions, "Publish showcase", Run workflow.
-name: Publish showcase
+# The article moved to https://v1has.github.io/beyond-the-submission/. This publishes the forwarding pages in moved/. Starts only by hand.
+name: Publish forwarding pages
 on: workflow_dispatch
 permissions:
   contents: read
@@ -15,16 +15,9 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Compare the figures on the page with the recorded results
-        run: python -B -X utf8 showcase/export.py --check
-      - name: Check every link between the pages
-        run: python -B -X utf8 showcase/links.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: showcase
+          path: moved
       - id: deploy
         uses: actions/deploy-pages@v4
