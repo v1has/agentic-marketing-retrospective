@@ -1,0 +1,77 @@
+{
+ "note": "Simulation of the outage of 13 December 2026 with both inference clients. Recorded calls, charges and answer times. No request was sent.",
+ "results": {
+  "released, network stays down": {
+   "client": "released",
+   "complete": 183,
+   "of": 500,
+   "minutes": 49.4,
+   "counted_usd": 10.2912,
+   "confirmed_usd": 2.2082,
+   "held_for_failed_lookups_usd": 7.547,
+   "ledger_rows_for_failed_lookups": 515,
+   "held_uncertain_usd": 0.5359,
+   "failed_lookups": 515
+  },
+  "released, network stays down, then the same command again": {
+   "client": "released",
+   "complete": 183,
+   "of": 500,
+   "minutes": 296.6,
+   "counted_usd": 10.2912,
+   "confirmed_usd": 2.2082,
+   "held_for_failed_lookups_usd": 7.547,
+   "ledger_rows_for_failed_lookups": 515,
+   "held_uncertain_usd": 0.5359,
+   "failed_lookups": 0
+  },
+  "new, network stays down": {
+   "client": "new",
+   "complete": 174,
+   "of": 500,
+   "minutes": 60.4,
+   "counted_usd": 2.7597,
+   "confirmed_usd": 2.096,
+   "held_for_failed_lookups_usd": 0,
+   "ledger_rows_for_failed_lookups": 0,
+   "held_uncertain_usd": 0.6637,
+   "failed_lookups": 33
+  },
+  "new, network stays down, then the same command again": {
+   "client": "new",
+   "complete": 500,
+   "of": 500,
+   "minutes": 358.9,
+   "counted_usd": 7.2555,
+   "confirmed_usd": 6.5918,
+   "held_for_failed_lookups_usd": 0,
+   "ledger_rows_for_failed_lookups": 0,
+   "held_uncertain_usd": 0.6637,
+   "failed_lookups": 0
+  },
+  "released, back after 20 minutes": {
+   "client": "released",
+   "complete": 183,
+   "of": 500,
+   "minutes": 49.8,
+   "counted_usd": 10.2978,
+   "confirmed_usd": 2.2058,
+   "held_for_failed_lookups_usd": 7.5823,
+   "ledger_rows_for_failed_lookups": 522,
+   "held_uncertain_usd": 0.5097,
+   "failed_lookups": 522
+  },
+  "new, back after 20 minutes": {
+   "client": "new",
+   "complete": 500,
+   "of": 500,
+   "minutes": 114.1,
+   "counted_usd": 7.1675,
+   "confirmed_usd": 6.5918,
+   "held_for_failed_lookups_usd": 0,
+   "ledger_rows_for_failed_lookups": 0,
+   "held_uncertain_usd": 0.5757,
+   "failed_lookups": 28
+  }
+ }
+}

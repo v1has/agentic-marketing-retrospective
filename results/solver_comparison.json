@@ -1,0 +1,38 @@
+{
+ "note": "1,000 random problems with crossing caps, seed 2026121701, solved by the submitted solver and by the exact one. Rebuild with `python -m optimizer.benchmark synthetic`.",
+ "counterexamples": {
+  "ad_cap": {
+   "historical": 50.0,
+   "optimizer": 90.0,
+   "referee": 90.0,
+   "status": "optimal",
+   "allocations_cents": {
+    "A/west": 5000,
+    "B/east": 5000
+   }
+  },
+  "shared_cap": {
+   "historical": 50.0,
+   "optimizer": 90.0,
+   "referee": 90.0,
+   "status": "optimal",
+   "allocations_cents": {
+    "A/west": 5000,
+    "B/east": 5000
+   }
+  }
+ },
+ "random_crossing_caps": {
+  "compared": 1000,
+  "optimizer_worse": 0,
+  "optimizer_unproven": 0,
+  "referee_checked": 616,
+  "referee_disagrees": 0,
+  "historical_suboptimal": 56,
+  "shortfall_when_suboptimal": {
+   "median": 0.081,
+   "p95": 0.25,
+   "maximum": 0.381
+  }
+ }
+}

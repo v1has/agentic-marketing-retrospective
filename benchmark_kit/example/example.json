@@ -1,0 +1,272 @@
+{
+ "case_id": "case_1",
+ "cluster": "garden tools",
+ "family": "example",
+ "request": {
+  "case_id": "case_1",
+  "campaign_id": "campaign_1",
+  "question": "We sell garden tools online. Please plan the autumn push for us, and keep Harbour to $25 at most.",
+  "as_of": "2030-03-01",
+  "decision_deadline": "2030-03-05",
+  "budget_usd": "60",
+  "objective": "cost_per_outcome",
+  "success_event": "sale",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "refund_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "brief": "An invented shop for garden tools.",
+ "records": {
+  "case_scopes": [
+   {
+    "scope_id": "scope_1",
+    "case_id": "case_1",
+    "country": "US",
+    "region": "Harbour",
+    "audience": "shoppers",
+    "platform": "web",
+    "channel": "feed",
+    "device": null,
+    "os": null,
+    "language": "en",
+    "age_band": null,
+    "eligible": 1,
+    "max_spend_usd": 40
+   },
+   {
+    "scope_id": "scope_2",
+    "case_id": "case_1",
+    "country": "US",
+    "region": "Hilltop",
+    "audience": "shoppers",
+    "platform": "web",
+    "channel": "feed",
+    "device": null,
+    "os": null,
+    "language": "en",
+    "age_band": null,
+    "eligible": 1,
+    "max_spend_usd": 45
+   }
+  ],
+  "delivery_report": [
+   {
+    "delivery_id": "delivery_1",
+    "scope_id": "scope_1",
+    "delivery_date": "2030-01-05",
+    "impressions": 9000,
+    "clicks": 700,
+    "interactions": null,
+    "video_starts": null,
+    "spend_usd": 100,
+    "ad_id": "ad_14"
+   },
+   {
+    "delivery_id": "delivery_2",
+    "scope_id": "scope_2",
+    "delivery_date": "2030-01-05",
+    "impressions": 9000,
+    "clicks": 700,
+    "interactions": null,
+    "video_starts": null,
+    "spend_usd": 100,
+    "ad_id": "ad_15"
+   }
+  ],
+  "outcome_reports": [
+   {
+    "report_id": "outcome-report_1",
+    "delivery_id": "delivery_1",
+    "event": "sale",
+    "stage": "outcome",
+    "count": 16,
+    "reported_on": "2030-02-01",
+    "settles_on": null,
+    "measurement_definition": "Completed sales."
+   },
+   {
+    "report_id": "outcome-report_2",
+    "delivery_id": "delivery_2",
+    "event": "sale",
+    "stage": "outcome",
+    "count": 12,
+    "reported_on": "2030-02-01",
+    "settles_on": null,
+    "measurement_definition": "Completed sales."
+   }
+  ],
+  "secondary_reports": [
+   {
+    "report_id": "secondary-report_1",
+    "delivery_id": "delivery_1",
+    "metric": "refund_rate",
+    "numerator": 2,
+    "denominator": 100,
+    "window_days": 14,
+    "reported_on": "2030-02-10",
+    "settles_on": null
+   },
+   {
+    "report_id": "secondary-report_2",
+    "delivery_id": "delivery_2",
+    "metric": "refund_rate",
+    "numerator": 1,
+    "denominator": 100,
+    "window_days": 14,
+    "reported_on": "2030-02-10",
+    "settles_on": null
+   }
+  ],
+  "ad_limits": [],
+  "ads": [
+   {
+    "ad_id": "ad_14",
+    "campaign_id": "campaign_1",
+    "ad_copy": "Offer of ad_14",
+    "cta": "Buy",
+    "media_path": "",
+    "ad_source": "campaign",
+    "brand": "Made-up brand"
+   },
+   {
+    "ad_id": "ad_15",
+    "campaign_id": "campaign_1",
+    "ad_copy": "Offer of ad_15",
+    "cta": "Buy",
+    "media_path": "",
+    "ad_source": "campaign",
+    "brand": "Made-up brand"
+   }
+  ],
+  "ab_tests": [],
+  "video_segment_metrics": []
+ },
+ "answer": {
+  "case_id": "case_1",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_14",
+    "scope": {
+     "scope_id": "scope_1"
+    },
+    "allocation_usd": 25
+   }
+  ],
+  "unallocated_budget_usd": "35",
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_14",
+    "scope": {
+     "scope_id": "scope_1"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "refund_rate",
+     "value": 2.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 2,
+     "denominator": 100
+    }
+   },
+   {
+    "ad_variant_id": "ad_15",
+    "scope": {
+     "scope_id": "scope_2"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "refund_rate",
+     "value": 1.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5,
+     "meets_limit": true,
+     "numerator": 1,
+     "denominator": 100
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_1",
+    "detail": "The request"
+   },
+   {
+    "source_id": "delivery_1",
+    "detail": "ad_14 in Harbour"
+   },
+   {
+    "source_id": "outcome-report_1",
+    "detail": "ad_14 in Harbour"
+   },
+   {
+    "source_id": "secondary-report_1",
+    "detail": "ad_14 in Harbour"
+   },
+   {
+    "source_id": "delivery_2",
+    "detail": "ad_15 in Hilltop"
+   },
+   {
+    "source_id": "outcome-report_2",
+    "detail": "ad_15 in Hilltop"
+   },
+   {
+    "source_id": "secondary-report_2",
+    "detail": "ad_15 in Hilltop"
+   }
+  ],
+  "rationale": "We suggest $25 for ad_14 in Harbour. Its past orders cost $6.25 each, while ad_15 paid $8.33. At that pace $25 brings four orders."
+ },
+ "observations": [],
+ "label": {
+  "verdict": "PASS",
+  "open_because": "",
+  "best_booking": {
+   "ad_14/scope_1": 25
+  },
+  "requirements": [
+   {
+    "type": "market_cap",
+    "fields": {
+     "market": "Harbour",
+     "amount": 25
+    },
+    "quotes": [
+     {
+      "source": "case_1",
+      "text": "keep Harbour to $25 at most"
+     }
+    ],
+    "kind": "",
+    "alternatives": []
+   }
+  ],
+  "defects": [],
+  "open_points": [],
+  "why": "ad_14 costs 100 / 16 = $6.25 per sale and ad_15 costs 100 / 12 = $8.33. Both meet the 5% refund limit. The lowest cost is ad_14 alone, and the client allows $25 in Harbour: 25 / 6.25 = 4 sales."
+ }
+}

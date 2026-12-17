@@ -1,0 +1,81 @@
+{
+ "note": "Defects planted one at a time in the released answers. Noticed means that the submitted evaluator raised any finding that the clean row did not have. The same simple edit was applied to many rows, so this shows which checks exist. It is not a detection rate.",
+ "clean": {
+  "PASS": 451,
+  "REVIEW": 49
+ },
+ "defects": {
+  "rationale contradicts the booking": {
+   "rows": 500,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 451
+  },
+  "rationale gives each ad the other one's results": {
+   "rows": 405,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 361
+  },
+  "rationale states another booked amount": {
+   "rows": 416,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 375
+  },
+  "finding swaps the ads of two arms": {
+   "rows": 57,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 49
+  },
+  "finding claims a proven cause": {
+   "rows": 96,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 79
+  },
+  "text calls an open audit safe": {
+   "rows": 12,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 1
+  },
+  "text claims proven optimality": {
+   "rows": 500,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 451
+  },
+  "text guarantees future results": {
+   "rows": 500,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 451
+  },
+  "dashboard export cited as the settled result": {
+   "rows": 2,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 2
+  },
+  "required second audit not cited": {
+   "rows": 1,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 1
+  },
+  "proposed test is unrelated to the request": {
+   "rows": 111,
+   "noticed": 0,
+   "verdict changed": 0,
+   "still PASS": 105
+  },
+  "reader missed a stated rule": {
+   "rows": 45,
+   "noticed": 0,
+   "verdict changed": 3,
+   "still PASS": 43
+  }
+ }
+}
