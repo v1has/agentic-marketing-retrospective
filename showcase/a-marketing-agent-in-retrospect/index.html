@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Marketing Agent in Retrospect · Beyond the Submission</title>
+<meta name="description" content="An interactive engineering investigation: an agent that plans marketing budgets is taken apart, rebuilt, and tested, and so is the evaluator that checks its work.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/series.css?12">
+<link rel="stylesheet" href="entry.css?12">
+<link rel="stylesheet" href="../assets/theme.css?55271357">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+
+<!-- theme:header -->
+<header class="top"><div class="bar">
+  <a class="brand" href="../index.html">Beyond the Submission</a>
+  <nav aria-label="Sections"><a href="#submission">Submission</a> <a href="#wrong">Findings</a> <a href="#rebuilt">Rebuild</a> <a href="#evaluating">Evaluators</a> <a href="#verdict">Verdict</a> <a href="#learned">Lessons</a></nav>
+</div></header>
+<!-- /theme:header -->
+
+<main id="main">
+<!-- theme:title -->
+<div class="masthead"><div class="mast-in">
+  <div class="mast-text">
+    <h1>A Marketing Agent in Retrospect</h1>
+    <p class="standfirst">Taking apart, rebuilding and testing an agent that plans marketing budgets</p>
+  </div>
+  <div class="art"><svg viewBox="0 0 320 132" aria-hidden="true" focusable="false"><path d="M8 56h304" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/><rect x="8" y="24" width="100" height="32" fill="var(--a)"/><path d="M8 120h304" fill="none" stroke="currentColor" stroke-width="1" stroke-opacity="0.35"/><rect x="8" y="88" width="40" height="32" fill="var(--b)"/><rect x="108" y="24" width="60" height="32" fill="var(--artbg)" stroke="var(--a)" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="48" y="88" width="60" height="32" fill="var(--b)" fill-opacity=".55"/><path d="M168 40C236 44 228 100 122 104m10 -8l-10 8l11 6" fill="none" stroke="var(--line)" stroke-width="2.5"/><path d="M262 14v48M262 78v48" fill="none" stroke="var(--line)" stroke-width="3"/></svg></div>
+</div></div>
+<!-- /theme:title -->
+
+<p>In December 2026, I built an agent for HackerRank Orchestrate that decides how marketing budgets are spent. After the competition, its optimizer, network client and evaluator were taken apart and rebuilt to see how far each of them could be trusted.</p>
+<p>The last test was for the new evaluator, which had to sort 60 answers it had never seen before. Twenty of them were correct, 25 were defective, and 15 could not be decided from the evidence:</p>
+<figure class="fig" aria-label="Outcome of the 60 held-out answers">
+  <div id="sixty"></div>
+  <div class="legend" data-legend></div>
+</figure>
+<p>No defective answer got through, but 12 of the 20 correct ones were held back, and the evaluator did not pass its validation. Most of the wrong rejections came from the ordinary code around the language model rather than from the model itself. This article shows how that happened, with drawings you can move along the way.</p>
+
+<!-- ───────────────────────── 1 ───────────────────────── -->
+<section id="submission">
+  <h2>The submission</h2>
+  <div class="body">
+    <p>The task was to tell a marketing agency where its clients’ remaining budgets should go: which ads to fund, in which markets, with how much money, and why.</p>
+    <div class="prose">
+      <p><a href="https://github.com/interviewstreet/hackerrank-orchestrate-december26">Are the Campaigns Working?</a> was the December 2026 edition of HackerRank Orchestrate. Each of its 500 requests came with a budget, a goal, a metric to protect and a cutoff date, and every plan had to stay within its limits, cite records that existed by the cutoff, and explain itself. Participants also had to build an independent evaluator that would check the plans.</p>
+      <p>The agent divided the work by one rule: <strong>a model may read and write, but only code may decide an amount.</strong> Gemini 3.8 Flash read the requests and wrote the explanations, while Python chose every dollar. The work passed through eight steps. Select one to see what it did, and what the audit later found there:</p>
+    </div>
+
+    <figure class="fig" id="fig-architecture" aria-label="The submitted agent, step by step">
+      <div id="flow"></div>
+    </figure>
+
+    <div class="prose">
+      <h3>The result</h3>
+      <p>The campaign plans came out close to the top-ten median, and the development transcript was not far behind. The code archive left more room for improvement, and the interview didn’t go well. Since HackerRank does not publish reasons for its scores, the audit that follows looks at the work itself and does not try to explain them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 2 ───────────────────────── -->
+<section id="wrong">
+  <h2>What the audit found</h2>
+  <div class="body">
+    <p>After the competition, an audit looked for the limits of the design and found five. Some of them had affected released answers, while others were still waiting for the input that would expose them.</p>
+
+    <h3>An optimizer that never looks back</h3>
+    <p>Take a small example, in which you have $100 in twenty coins of $5. Ad A brings 1 outcome per dollar in East and 0.9 in West, while ad B runs only in East and brings 0.9. Each market has room for $50, and <em>ad A may take no more than $50 in total</em>. Drag the coins, or use the plus buttons, and get as many outcomes as you can:</p>
+    <figure class="fig" id="fig-coins" aria-label="Spend the budget yourself"><div id="coins"></div></figure>
+    <p>The best offer turns out to be a trap, because every dollar for ad A in East uses up the room in East and ad A’s cap at the same time. Once $50 has gone there, ad B has no room left and ad A is not allowed into West.</p>
+    <p>When the audit tried such a case, the submitted solver walked straight into it. It bought the best rate first, then the next best, and never took a purchase back. Move the slider to spend its budget step by step, and drag the limit lines to change the problem:</p>
+    <figure class="fig" id="fig-greedy" aria-label="The submitted solver, dollar by dollar"><div id="greedy"></div></figure>
+    <p>With the original limits it stops at 50 outcomes and leaves half the budget unspent. Raise ad A’s cap to $100, however, and the same method finds the best plan. The fault only shows when a single purchase runs into two limits at once.</p>
+    <p>The way out looks like a loss at first, since it takes money away from the best offer and moves it to West. Each dollar moved costs 0.1 outcomes there, but it also makes room in East for a dollar of ad B, which adds 0.9:</p>
+    <figure class="fig" id="fig-swap" aria-label="Repairing the plan"><div id="swap"></div></figure>
+    <p>A solver that never looks back cannot make this move. The rebuilt one does not need to, because it treats all limits as one system from the start. It searches the possible plans in exact fractions and calls a plan optimal only when nothing better can remain, after which a separate program checks every limit again.</p>
+    <p>Did it matter? Not in the competition: given the same objective, the exact solver buys the same plan as the submission in all 500 scored requests. But on <span data-fact="solver.random.compared">1,000</span> random problems with crossing caps, the submitted solver missed the best plan in <span data-fact="solver.random.historical_suboptimal">56</span>. The defect was real and had simply not met its input yet. The next drawing compares the plans of both solvers on recorded problems:</p>
+    <figure class="fig" id="fig-solver" aria-label="Recorded problems, both solvers"><div id="solver"></div></figure>
+
+    <h3>Does the text match the booking?</h3>
+    <div class="prose">
+      <p>Code controlled the money, but what a client reads is the text, and nothing in the final check compared the two. The submitted evaluator would have had no way to catch a pair like this invented one:</p>
+    </div>
+    <dl class="facing">
+      <div><dt>Booked</dt><dd>$60 on <mark>ad_1</mark> in <mark>East</mark></dd></div>
+      <div><dt>Explained</dt><dd>“Fund <mark>ad_2</mark> in <mark>West</mark> with $60. ad_1 is held back.”</dd></div>
+    </dl>
+    <div class="prose">
+      <p>A milder form did reach the release. One answer named a number of further failures that would reverse the booking, although fewer results than that were still open. The booking itself was defensible, but its explanation described something that could no longer happen.</p>
+    </div>
+
+    <h3>How does a check know what is missing?</h3>
+    <div class="prose">
+      <p>One client asked for two separate safety checks, and reports of both existed before the cutoff. The released answer withheld the money for a good reason, yet it cited neither report of the second check and still got a PASS. Three small experiments on another released row show why.</p>
+    </div>
+    <table class="plain">
+      <caption class="sr">How the submitted evaluator reacted to changed citations</caption>
+      <thead><tr><th scope="col">Change to a correct answer</th><th scope="col">Verdict</th><th scope="col">Expected?</th></tr></thead>
+      <tbody>
+        <tr><td>Reorder the citations</td><td>PASS</td><td>Yes</td></tr>
+        <tr><td>Invent a source</td><td>FAIL</td><td>Yes</td></tr>
+        <tr><td>Remove both citations of the required audit</td><td>PASS</td><td><span class="tag reject">No</span></td></tr>
+      </tbody>
+    </table>
+    <p class="aside">The evaluator checked that every cited record exists, but it had no list of the records that must be cited.</p>
+
+    <h3>A network failure spent the budget without spending money</h3>
+    <div class="prose">
+      <p>During the production run, name lookups failed for about 18 minutes. The client reserved money before it connected and kept each reservation even after an error, so it went on asking about 30 times a minute until those reservations, together with the real charges, reached the $10.30 cap. The simulation below replays that run with both clients, based on the recorded calls, charges and answer times:</p>
+    </div>
+    <figure class="fig" id="fig-outage" aria-label="What counted toward the $10.30 cap">
+      <div id="outage"></div>
+    </figure>
+
+    <h3>What could the evaluator see?</h3>
+    <div class="prose">
+      <p>The submitted evaluator reported <span data-fact="probe.clean.PASS">451</span> PASS, <span data-fact="probe.clean.REVIEW">49</span> REVIEW and no FAIL. To learn what that was worth, twelve kinds of defects were planted in the released answers, one at a time, and it noticed none of them. Each line shows one kind of defect, planted wherever it fits:</p>
+    </div>
+    <figure class="fig" id="fig-probe" aria-label="Planted defects, noticed and missed">
+      <div id="probe"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ───────────────────────── 3 ───────────────────────── -->
+<section id="rebuilt">
+  <h2>Reconstructing the agent</h2>
+  <div class="body">
+    <p>Three parts were rebuilt, each with its own tests and a documented limit. None of them has run in production.</p>
+
+    <div class="three">
+      <article><h3>An optimizer with proofs</h3><p>It treats all limits as one system, searches in exact fractions, and says “optimal” only when the search is finished. A separate verifier then recomputes every limit, and without a proof nothing is booked.</p></article>
+      <article><h3>A client that knows what it spent</h3><p>It connects first, reserves second and sends third, so a failed lookup costs nothing. A failure after sending keeps its reservation, because the call may have been charged. After repeated failures it stops asking and probes for free.</p></article>
+      <article><h3>An evaluator that starts from the request</h3><p>It works out what was asked before it opens the answer. Code checks everything that can be computed, a model reads the sentences, and whatever neither can settle stays open for a person.</p></article>
+    </div>
+
+    <div class="prose">
+      <h3>How a decision gets its verdict</h3>
+      <p>Each answer passes through four stages. One material failure is enough to reject it, and one open question keeps it from being released, so only an answer without either is accepted. You can follow an invented answer through all four. Its model replies were written by hand, which means that this shows how the checks work and not how well a model judges:</p>
+    </div>
+    <figure class="fig" id="fig-trail" aria-label="Follow an answer through the evaluator">
+      <div id="trail"></div>
+    </figure>
+
+    <div class="prose">
+      <h3>Built is not the same as validated</h3>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="What was implemented, tested and not validated">
+    <table class="plain status">
+      <thead><tr><th scope="col">Part</th><th scope="col">Shown so far</th><th scope="col">Not shown</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Exact optimizer</th><td>No wrong optimum in 664 unseen synthetic problems. Same plans as the submission in 500 of 500 requests with the same objective.</td><td>Larger problems. From about ten crossing placements there is often no proof, and the agent books nothing.</td></tr>
+        <tr><th scope="row">Client instructions on size</th><td>With sizes labelled by hand, 42 of 46 affected requests get the right plan. The other 4 are held.</td><td>Whether a model reads such instructions correctly</td></tr>
+        <tr><th scope="row">Inference client</th><td>26 tests and the simulated outage</td><td>The live service</td></tr>
+        <tr><th scope="row">Evaluator</th><td>Six of ten criteria met on 60 held-out cases, among them both limits for accepted defects</td><td><strong>Did not pass its validation.</strong> See below.</td></tr>
+        <tr><th scope="row">The whole agent</th><td>500 recorded requests run through with correct bookings, without prose</td><td>Never run end to end with a live model on the new path</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 4 ───────────────────────── -->
+<section id="evaluating">
+  <h2>Evaluating the evaluator</h2>
+  <div class="body">
+    <p>The evaluator needs a model to read requests and judge sentences. Four models were tried on the same 20 development cases, of which 7 were correct, 8 were defective and 5 could not be decided.</p>
+    <div class="prose">
+      <p>Each reply was scored twice, first as the model wrote it and then after it had passed through the evaluator. The distance between those two scores turned out to matter more than the distance between the models. One square is one case or one requirement:</p>
+    </div>
+
+    <figure class="fig" id="fig-pilot" aria-label="Four models, one evaluator">
+      <div id="pilot"></div>
+    </figure>
+
+    <div class="prose">
+      <h3>Two models, the same 20 outcomes</h3>
+      <p>Claude and Codex read the requests differently. Claude named 19 requirements and Codex named 24, of which <span data-fact="pilot.models.0.reading.recall.hits">17</span> were right in both. Yet once the evaluator was done, their outcomes were identical in all 20 cases, which looks like confirmation.</p>
+      <p>In the next drawing, one model’s outcome moves a case left or right and the other’s moves it up or down, so that a case sits on the diagonal whenever the two agree. A dot is a right outcome, and a cross means that at least one of the two is wrong. Move the slider from the models’ own judgments to the evaluator’s outcome:</p>
+    </div>
+    <figure class="fig" id="fig-plane" aria-label="Agreement of two models on 20 cases"><div id="plane"></div></figure>
+    <div class="prose">
+      <p>On their own, the models agree on 13 of 14 cases, and most of those are right. Then the evaluator joins in: every case moves onto the diagonal, and many of them turn into crosses. The agreement becomes perfect while the result becomes worse.</p>
+      <p>In <span data-fact="pilot.pairs.0.before.same_and_wrong">11</span> of the 20 cases both outcomes were wrong. And in <span data-fact="pilot.by_code_for_both">9</span> of the 20, right or wrong, the evaluator’s own code rejected the answer for both, whatever the models said. Much of the agreement came from the part they shared.</p>
+      <p>The last position shows the evaluator after its corrections, with fewer crosses and two cases in which the models part ways. Those corrections were made after reading these same 20 cases, however, so the better numbers show only that known faults were fixed. Here are all four models side by side, and selecting a case shows what went wrong there:</p>
+    </div>
+    <figure class="fig" id="fig-agree" aria-label="Every case, four models"><div id="agree"></div></figure>
+    <div class="prose">
+      <p class="pull">Agreement between models shows that they share an answer. Whether that answer is right can only be settled by a label, a calculation or a person.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────── 5 ───────────────────────── -->
+<section id="verdict">
+  <h2>The final verdict</h2>
+  <div class="body">
+    <p>The evaluator met <span data-fact="final.met">6</span> of 10 criteria. All ten had been fixed before any of the 60 held-out cases was opened, and since all ten were needed, it did not pass.</p>
+    <div class="prose">
+      <p>Claude Sonnet 5.5 read and judged every case once. The trial on the 20 development cases had already missed <span data-fact="trial.missed">5</span> of 12 checks, and the decision to run the held-out set anyway, with nothing changed, was recorded together with the frozen code.</p>
+    </div>
+
+    <p>All 60 answers start on the left, in the row of their label, and a perfect evaluator would send each row to the column marked with a line. Move the slider to see who decided what, and select a group to see what it means:</p>
+    <figure class="fig" id="fig-matrix" aria-label="What happened to 60 answers"><div id="matrix"></div></figure>
+    <div class="prose">
+      <h3>Where the rejections came from</h3>
+      <p>Seven correct answers were rejected, although the model’s own judgments would have rejected only one of them. <strong>The other six trace back to the evaluator’s deterministic code</strong>, the part that had looked safest. It ignored a stricter limit that it had read correctly, for example, and it replaced a cost where it should have added one. The public contract names both rules, but no test covered either.</p>
+      <p>While the outcomes and the model’s own verdicts are recorded, the causes come from reading the code afterwards. No fix was made or tested, so nobody knows how a corrected version would score.</p>
+    </div>
+
+    <figure class="fig" id="fig-criteria" aria-label="All ten criteria">
+      <div id="criteria"></div>
+      <p class="source">“Labelled reading” means that the judge worked from the requirements in the label and not from the model’s own reading. Two of the misses were short by a single item, but they count as missed all the same.</p>
+    </figure>
+
+    <div class="prose">
+      <h3>No accepted defect does not mean safe</h3>
+      <p>None of the 25 defective answers was accepted, but how much does that prove? Suppose the evaluator secretly accepted a certain share of all defective answers. Set that share, and see how often a test with 25 cases would still find none:</p>
+    </div>
+    <figure class="fig" id="fig-chance" aria-label="What 0 of 25 can hide"><div id="chance"></div></figure>
+    <div class="prose">
+      <p>At 5%, the test would still look perfect more than one time in four, and the recorded 95% interval reaches up to 13%. The evaluator is also very willing to reject, and whoever rejects almost everything rarely lets a defect through. What the evidence supports is a <strong>review aid that missed no defective answer in 60 test cases</strong>, not a release gate.</p>
+
+      <h3>What limits this evidence</h3>
+    </div>
+    <dl class="limits">
+      <div><dt>Synthetic cases</dt><dd>All 60 were invented, and they are shorter than real requests.</dd></div>
+      <div><dt>One author</dt><dd>One model, Gemini 4 Neon, wrote the cases and apparently the second labels too, so Gemini models in the pilot may have found them easier.</dd></div>
+      <div><dt>Shared family</dt><dd>Claude wrote the evaluator, and another Claude model was the judge.</dd></div>
+      <div><dt>Small sample</dt><dd>There was one run with one model, so repeatability was not measured.</dd></div>
+      <div><dt>Disputed labels</dt><dd>Six labels seem to contradict the contract, their records or themselves, and none was changed. Even without the one disputed correct answer, both missed criteria on correct answers would still be missed.</dd></div>
+      <div><dt>Cases opened after scoring</dt><dd>To find causes, the coding agent printed 14 held-out cases with labels and compared the requirements of all 60. The rule was not to inspect them, and it had not asked. The scores were already fixed by then, but the set is now used up.</dd></div>
+      <div><dt>No live integration</dt><dd>The rebuilt agent has never run end to end with a live model.</dd></div>
+      <div><dt>Optimizer limits</dt><dd>No proof for many larger problems, and linear forecasts without diminishing returns.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ───────────────────────── 6 ───────────────────────── -->
+<!-- EDIT FREELY: section 6 is the author's reflection. It is plain text and no script depends on it.
+     The drafts below state only what the recorded results support. Replace them with your own words. -->
+<section id="learned">
+  <h2>What I learned</h2>
+  <div class="body">
+    <ol class="lessons">
+      <li><h3>A better model does not repair the system around it</h3><p>Four models went through the same evaluator, and their outcomes were nearly the same, because the evaluator decided many cases before a model’s answer could count. Changing the model first would have improved the wrong part.</p></li>
+      <li><h3>Deterministic code needs the same scrutiny as a model</h3><p>Code repeats its answer exactly, which makes it easy to trust, but it repeats its mistakes just as exactly. Six of the seven false rejections came from rules that looked too simple to be wrong.</p></li>
+      <li><h3>Agreement is not correctness</h3><p>Two models from different companies matched on 20 of 20 outcomes, and eleven of those outcomes were wrong. Agreement is worth something only if the errors behind it are independent.</p></li>
+      <li><h3>Caution is not the same as reliability</h3><p>Rejecting every defect is easy for a system that also rejects good work. With 12 of 20 correct answers held back, a person would have to review most of the correct work again.</p></li>
+      <li><h3>Test the contract, line by line</h3><p>The contract says that a client can tighten a limit or add a cost. The evaluator missed both rules, and no test asked about them, although a small test for each line could have shown it without a model and without a benchmark. What made this visible was freezing the code and the criteria first.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <div class="body">
+    <p class="prose">The full reports describe the methods, every result and the limitations, and the figures on this page are generated from the recorded results and checked against them.</p>
+    <ul class="links">
+      <li><a href="reports/methodology.html">Methodology</a><span>Pilot, trial, frozen validation and what happened after scoring</span></li>
+      <li><a href="reports/final-report.html">Final engineering report</a><span>Every criterion, cause and limitation</span></li>
+      <li><a href="reports/original-submission.html">The original submission</a><span>Architecture, result and audit</span></li>
+      <li><a href="reports/optimizer.html">Optimizer</a><span>Formulation, proofs and limits</span></li>
+      <li><a href="reports/inference-reliability.html">Inference reliability</a><span>Failure classes and the simulated outage</span></li>
+      <li><a href="reports/pilot-review.html">Pilot review</a><span>Case by case, before and after</span></li>
+      <li><a href="reports/evaluator.html">Evaluator</a><span>Design and checks of the new evaluator</span></li>
+      <li><a href="reports/calibration.html">Calibration</a><span>How the evaluator was measured</span></li>
+      <li><a href="reports/held-out.html">Held-out protocol</a><span>Rules for the final 60 cases</span></li>
+    </ul>
+    <p class="source">The challenge data belongs to the organizer, and the benchmark cases and raw model replies are kept private, so none of them is published here. Claude Code and Codex did much of the engineering. This is an independent project, not affiliated with HackerRank.</p>
+    <nav class="pager" aria-label="Further reading"><a href="https://github.com/v1has/agentic-marketing-retrospective">See the code on GitHub</a><a href="../index.html">All entries of Beyond the Submission</a></nav>
+  </div>
+</section>
+</main>
+
+<noscript><p class="noscript">The figures need JavaScript. All numbers behind them are in the <a href="reports/final-report.html">final report</a> and the <a href="reports/pilot-review.html">pilot review</a>.</p></noscript>
+<script src="evidence.js?12"></script>
+<script src="entry.js?13"></script>
+<script src="play.js?12"></script>
+</body>
+</html>

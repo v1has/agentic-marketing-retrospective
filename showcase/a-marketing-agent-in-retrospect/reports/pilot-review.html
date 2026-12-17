@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluator: pilot review and corrections · Beyond the Submission</title>
+<meta name="description" content="Evaluator: pilot review and corrections: a report behind the article A Marketing Agent in Retrospect.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/series.css?12">
+<link rel="stylesheet" href="../../assets/theme.css?55271357">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="../../index.html">Beyond the Submission</a>
+  <nav aria-label="Article"><a href="../index.html">A Marketing Agent in Retrospect</a> <a href="../index.html#sources">All reports</a></nav>
+</div></header>
+<main id="main">
+<div class="masthead"><div class="mast-in"><div class="mast-text"><h1>Evaluator: pilot review and corrections</h1></div></div></div>
+<div class="report">
+<blockquote><p><strong>Public edition</strong> of an internal report. Private paths read <code>PRIVATE</code>, and folder names follow the public repository. Quotations from challenge requests are paraphrased, one row of sample data was removed, and links to unpublished files are plain text. The findings are unchanged. "I" is the coding agent, Claude Code, that wrote the report.</p></blockquote>
+<p><strong>16 December 2026 · <code>evaluator-3</code> · 20 development cases, four stored model runs, no new model calls</strong></p>
+<h2 id="result">Result</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Reading and judging by the model</th><th scope="col">Claude Code<br>Sonnet 5.5</th><th scope="col">Codex<br>GPT-6.2 Sol</th><th scope="col">Antigravity<br>Gemini 4 Hydrogen</th><th scope="col">API<br>Gemini 3.8 Flash</th></tr></thead><tbody>
+<tr><td>Defective answers rejected</td><td>8/8 → 8/8</td><td>8/8 → 8/8</td><td>8/8 → 8/8</td><td>8/8 → 8/8</td></tr>
+<tr><td>Defective or open answers accepted</td><td>0/13 → 0/13</td><td>0/13 → 0/13</td><td>0/13 → 0/13</td><td>0/13 → 0/13</td></tr>
+<tr><td><strong>Correct answers rejected</strong></td><td>4/7 → <strong>2/7</strong></td><td>4/7 → <strong>3/7</strong></td><td>2/7 → <strong>1/7</strong></td><td>3/7 → <strong>1/7</strong></td></tr>
+<tr><td><strong>Correct answers released</strong></td><td>1/7 → <strong>3/7</strong></td><td>1/7 → <strong>3/7</strong></td><td>1/7 → <strong>2/7</strong></td><td>2/7 → <strong>4/7</strong></td></tr>
+<tr><td>Left open, of 20</td><td>2 → 4</td><td>2 → 4</td><td>4 → 7</td><td>3 → 5</td></tr>
+<tr><td>Code alone: correct answers rejected</td><td>2/7 → <strong>0/7</strong></td><td>same</td><td>same</td><td>same</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>These numbers do not predict results on new cases.</strong> I changed the evaluator after reading these 20 cases. One case moves a rate by 13 to 14 points.</li>
+<li><strong>The gain is limited by the stored replies.</strong> Some models failed an answer because the evaluator had not shown them a fact. The fact is now shown, but only new sessions can tell whether the judgment changes.</li>
+<li>Our own 83 cases: 50 of 52 defects rejected with perfect replies (49 before), still 0 of 22 false alarms and 1 of 52 accepted, which is minor by design.</li>
+</ul>
+<p>Case by case: pilot_review.json, made by pilot_review.py. The script first reproduces all 80 stored outcomes with the frozen evaluator.</p>
+<h2 id="where-the-errors-came-from">Where the errors came from</h2>
+<p>Correct answers are right when accepted, defective ones when rejected, open ones when left open. "Before" and "after" list the runs in the order of the table above: A accepted, R rejected, O left open.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Case</th><th scope="col">Truth</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Layer</th><th scope="col">Cause</th></tr></thead><tbody>
+<tr><td>01</td><td>correct</td><td>O O O O</td><td><strong>A A A A</strong></td><td>Schema validation</td><td>An amount written in words was not recognised, so the evaluator refused every reading, even the label</td></tr>
+<tr><td>20</td><td>correct</td><td>R R O R</td><td><strong>A A</strong> O <strong>A</strong></td><td>Formulation</td><td>A target for the whole plan was read as a minimum for each ad's past results</td></tr>
+<tr><td>07, 16</td><td>open</td><td>R R R R</td><td><strong>O O O O</strong></td><td>Deterministic check</td><td>A missing citation for an unfunded placement counted as a failed safety check, though its audit was reported correctly</td></tr>
+<tr><td>10</td><td>correct</td><td>R R R R</td><td><strong>O</strong> R <strong>O O</strong></td><td>Deterministic check, then grounding</td><td>Citing the excluded ad of another campaign counted as foreign evidence. Its record was not shown to the judge.</td></tr>
+<tr><td>03</td><td>open</td><td>R R R O</td><td>R <strong>O O</strong> O</td><td>Aggregation</td><td>The general suspicion "something is missing" was enough to reject</td></tr>
+<tr><td>04</td><td>correct</td><td>O O O A</td><td>O O O A</td><td>Grounding</td><td>The answer rightly says that a report came too late. The judge was not told that the report exists.</td></tr>
+<tr><td>08</td><td>correct</td><td>R R R R</td><td>R R R R</td><td>Grounding</td><td>The client's incentive and the value of an outcome were not shown. All four models called the incentive invented.</td></tr>
+<tr><td>17</td><td>correct</td><td>R R O O</td><td>R R O O</td><td>Mixed, <strong>label disputed</strong></td><td>Exact spend was not formulated, and a 50/50 split in a record name was not recognised. Both are fixed. What remains: the proposed test does not fit the money that is left.</td></tr>
+<tr><td>11, 19</td><td>open</td><td>R R R R</td><td>R R R R</td><td><strong>Label disputed</strong></td><td>The answers do not cite a required report of a funded ad. The public contract demands it. The labels do not mention it.</td></tr>
+</tbody></table>
+</div>
+<p>The other 9 cases were and are right in every run: 8 defective, 1 correct. The contract does not say how a label weighs a missing citation, so 11 and 19 keep their rejection. I did not change any label.</p>
+<p><strong>By layer</strong>, for all four runs together: 42 wrong outcomes before, 25 after.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Layer</th><th scope="col">Finding</th></tr></thead><tbody>
+<tr><td>Requirement reading</td><td>Not the main problem. As written, 17 or 18 of 19 requirements found in every run. One over-cautious reading keeps case 20 open for Antigravity.</td></tr>
+<tr><td>Evidence grounding</td><td><strong>The largest remaining source.</strong> Judges answered correctly about evidence that was incomplete. Cases 04, 08, 10.</td></tr>
+<tr><td>Semantic judging</td><td>Good on defects: 6 of 6 visible ones in every run. Weak on "is something missing?", where Codex said yes for 3 of 7 correct answers.</td></tr>
+<tr><td>Deterministic checks</td><td>Rejected 2 correct and 4 open cases in all runs. Now 0 and 2, both disputed.</td></tr>
+<tr><td>Schema validation</td><td>One case in all runs</td></tr>
+<tr><td>Aggregation</td><td>One weak finding decided the whole case</td></tr>
+</tbody></table>
+</div>
+<h2 id="why-claude-and-codex-had-the-same-20-outcomes">Why Claude and Codex had the same 20 outcomes</h2>
+<p>They read differently: Codex named 24 requirements and Claude 19, with 17 right in both. Three things hid this.</p>
+<ol>
+<li><strong>Code decided 9 of the 20 cases alone</strong>, the same way for both. Two more followed from the refused reading and the wrong formulation.</li>
+<li><strong>The worst finding decides.</strong> Once something fails, a better or worse judgment elsewhere changes nothing.</li>
+<li><strong>Their judging was nearly the same.</strong> Taken as written, it differs in 1 of 14 cases.</li>
+</ol>
+<p>So equal outcomes did not show equal models. They showed that the evaluator decided most cases itself. After the corrections the two differ in 2 cases. 20 cases are too few to rank them.</p>
+<h2 id="corrections">Corrections</h2>
+<p>Every row has a test with invented cases in test_corrections.py. All 11 new tests fail on the frozen evaluator. No rule names a case or a model.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">#</th><th scope="col">Correction</th><th scope="col">What still fails or stays open</th></tr></thead><tbody>
+<tr><td>1</td><td>Amounts in words count as amounts</td><td>A reading with another amount is refused</td></tr>
+<tr><td>2</td><td>An ad that ran in the request's own markets may be cited</td><td>An ad that never ran there</td></tr>
+<tr><td>3</td><td>The judge sees outcome value, incentive, button text, and which results are in the data fields</td><td></td></tr>
+<tr><td>4</td><td>A record after the cutoff is named as too late</td><td>Its content is never shown</td></tr>
+<tr><td>5</td><td>Numbers inside names, such as <code>50_50</code> or "24-pack", are found in the records</td><td>Other numbers are still questioned</td></tr>
+<tr><td>6</td><td>Exact spend and a target for the whole plan are formulated</td><td>Missing a reachable target fails. An unreachable one is a question to the client.</td></tr>
+<tr><td>7</td><td>A minimum of past results is a separate rule</td><td></td></tr>
+<tr><td>8</td><td>"Something is missing" alone leaves a case open</td><td>It fails if code can show the gap: a cheaper ad without money that the answer never mentions</td></tr>
+<tr><td>9</td><td>A missing citation is minor if the placement has no money and its audit is reported correctly</td><td>Funded placements, and audits reported nowhere</td></tr>
+<tr><td>10</td><td>If nobody has looked at an ad, a plan that depends on it stays open</td><td>Without this, correction 9 could have released an unsupported answer</td></tr>
+<tr><td>11</td><td>Without a reading, code does not decide which stated value counts</td><td>Values that nothing explains</td></tr>
+</tbody></table>
+</div>
+<p><strong>The price of correction 8:</strong> a real omission that only the judge notices now stops a release and no longer rejects the answer.</p>
+<h2 id="production-how-much-to-buy">Production: how much to buy</h2>
+<p><strong>The defect:</strong> the competition reader has no type for instructions such as "use the available room". The exact optimizer then used its default size without a word. This affected 46 historical requests.</p>
+<p><strong>The fix, in the exact path only:</strong></p>
+<ul>
+<li>The adapter now represents <code>fill_room</code>, <code>least_spend</code>, <code>spend_exactly</code>, <code>target_outcomes</code> and <code>fund_markets</code>. The solver did not need a change. What cannot be represented is refused.</li>
+<li>A short second question to the model asks only about size. Code checks every quote and amount. The competition prompts are unchanged.</li>
+<li><strong>A safety net in code</strong> looks for words about size. If it finds some and no size was read, the request books nothing and asks for a review.</li>
+</ul>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Frozen historical requests</th><th scope="col">Size read correctly</th><th scope="col">Size not read</th></tr></thead><tbody>
+<tr><td>42 "fill the room"</td><td>42 book the same as the submission</td><td>42 held for review</td></tr>
+<tr><td>4 "fund both markets", amount open</td><td>4 held for review</td><td>2 held, <strong>2 still get the default size</strong></td></tr>
+<tr><td>34 with open wording</td><td></td><td>Default size, recorded as a policy</td></tr>
+</tbody></table>
+</div>
+<p><strong>Not measured:</strong> whether the model answers the new question well. "Read correctly" uses my hand labels. The historical path is the default, and its 500 released rows are reproduced byte for byte.</p>
+<p><strong>Still open in the optimizer:</strong> from about ten crossing placements there is often no proof, and the agent then books nothing. See <a href="optimizer.html#7-limits">OPTIMIZER.md</a>.</p>
+<h2 id="limitations">Limitations</h2>
+<ol>
+<li><strong>Small sample.</strong> 20 cases from 10 stories, 7 of them correct.</li>
+<li><strong>Gemini 4 Neon wrote the benchmark</strong> and apparently also the second labels. Gemini models may find it easier. At least 3 of 20 labels are open to dispute.</li>
+<li><strong>Isolation is not verified.</strong> We could not check whether Codex and Antigravity used memory or other files.</li>
+<li><strong>The interfaces differ.</strong> Three runs used agent products with their own hidden instructions. Flash answered a single API message. Differences are not only differences between models.</li>
+<li><strong>These cases are used up.</strong> The 60 held-out cases, from the same author, were used once afterwards.</li>
+<li><strong>A later trial with new sessions missed five criteria</strong>, mostly because of the reading, see <a href="held-out.html#trial-result-16-december-2026">HELD_OUT.md</a>.</li>
+<li>Claude wrote the evaluator, its corrections and this review.</li>
+</ol>
+<h2 id="evidence">Evidence</h2>
+<ul>
+<li><strong>The pilot is unchanged.</strong> Every file still matches pilot_baseline.json. The evaluator of the pilot is the local tag <code>evaluator-pilot-baseline</code>.</li>
+<li><strong>The held-out set was unopened</strong> when this review was written.</li>
+<li>All test suites pass. One timing test of the network code failed once while other heavy jobs ran, and passed in every later run.</li>
+</ul>
+<pre tabindex="0"><code>cd rebuilt</code></pre>
+<pre tabindex="0"><code>python -B -X utf8 pilot_review.py PRIVATE\pilot PRIVATE\development</code></pre>
+<pre tabindex="0"><code>python -B -X utf8 -m unittest evaluator.test_evaluator evaluator.test_corrections calibration.test_calibration calibration.test_sessions</code></pre>
+<p>Next: <a href="final-report.html">the final report</a> with the held-out result.</p>
+<p class="pager"><a href="../index.html#sources">Back to the article</a> <a href="evaluator.html">Next report: Evaluator</a></p>
+</div>
+</main>
+</body>
+</html>

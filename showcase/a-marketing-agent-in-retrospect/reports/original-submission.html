@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The original submission · Beyond the Submission</title>
+<meta name="description" content="The original submission: a report behind the article A Marketing Agent in Retrospect.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/series.css?12">
+<link rel="stylesheet" href="../../assets/theme.css?55271357">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="../../index.html">Beyond the Submission</a>
+  <nav aria-label="Article"><a href="../index.html">A Marketing Agent in Retrospect</a> <a href="../index.html#sources">All reports</a></nav>
+</div></header>
+<main id="main">
+<div class="masthead"><div class="mast-in"><div class="mast-text"><h1>The original submission</h1></div></div></div>
+<div class="report">
+<h2 id="the-task">The task</h2>
+<p>HackerRank Orchestrate, December 2026, asked: are the campaigns working? Each request named a client's remaining budget, a goal, a metric to protect and a cutoff date. The agent had to</p>
+<ul>
+<li>decide which ads to fund, in which markets, with how much,</li>
+<li>stay within budgets, caps and limits,</li>
+<li>use only evidence available by the cutoff and cite it,</li>
+<li>judge finished tests, propose new ones and explain the plan.</li>
+</ul>
+<p>An independent evaluator, the agent traces and a cost report were part of the submission.</p>
+<h2 id="the-system">The system</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Step</th><th scope="col">Done by</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td>1. Evidence</td><td>Code</td><td>Collects results, limits and caps known by the cutoff</td></tr>
+<tr><td>2. Read</td><td>Gemini 3.8 Flash</td><td>Lists the rules in the request. Code checks every quotation.</td></tr>
+<tr><td>3. Creative gate</td><td>Gemini 3.8 Flash</td><td>Judges what viewers saw, if a placement depends on it</td></tr>
+<tr><td>4. Plan</td><td>Code</td><td>Applies the limits and places the money</td></tr>
+<tr><td>5. Facts</td><td>Code</td><td>Computes every figure the answer may use</td></tr>
+<tr><td>6. Explain</td><td>Gemini 3.8 Flash</td><td>Writes findings, tests and the rationale</td></tr>
+<tr><td>7. Second look</td><td>Code and Gemini</td><td>Finds and repairs faulty sentences</td></tr>
+<tr><td>8. Check</td><td>Code</td><td>Checks the format, then runs the evaluator</td></tr>
+</tbody></table>
+</div>
+<p>It answered 500 requests and allocated $63,054 to 584 placements. The published run made live model calls for $4.45. Including reused answers, the output is based on calls for $8.73.</p>
+<p>The release was a mix of four versions, with 490, 1, 4 and 5 answers. The final version alone reproduces all 500 bookings but only 392 complete rows.</p>
+<h2 id="the-result">The result</h2>
+<p>The campaign plans came out close to the top-ten median, and the development transcript was not far behind. The code archive left more room for improvement, and the interview did not go well. HackerRank does not publish reasons for its scores, so the audit below looks at the work itself and does not try to explain them.</p>
+<h2 id="what-the-audit-found">What the audit found</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Finding</th><th scope="col">Evidence</th><th scope="col">Effect on the 500 answers</th></tr></thead><tbody>
+<tr><td><strong>The optimizer can miss the best plan.</strong> It buys the best rate first and never takes a purchase back.</td><td>With one cap across two markets it reaches 50 outcomes, and 90 are possible. It missed the best plan in 56 of 1,000 random problems with crossing caps.</td><td>None. With the same objective, the exact solver books the same in all 500.</td></tr>
+<tr><td><strong>The rationale is not checked against the booking.</strong></td><td>All 500 rationales were replaced by a wrong instruction. No verdict changed.</td><td>One released rationale described an outcome that could not happen.</td></tr>
+<tr><td><strong>A required audit can be missing.</strong></td><td>Removing both citations of a required audit from a correct row left it at PASS. An invented source got a FAIL.</td><td>One released answer left out a requested safety check.</td></tr>
+<tr><td><strong>A failed name lookup uses up the spending cap.</strong></td><td>517 failed lookups reserved $7.20 of $10.30 for requests that were never sent.</td><td>One production run stopped. It was repeated.</td></tr>
+<tr><td><strong>The evaluator misses defects of meaning.</strong></td><td>None of 12 kinds of planted defects was noticed.</td><td>It reported 451 PASS, 49 REVIEW and no FAIL.</td></tr>
+</tbody></table>
+</div>
+<p>The code is in submission/, unchanged except for one test file. The list of files names what was changed or left out. The numbers behind the last row are in submitted_evaluator_probe.json.</p>
+<p class="pager"><a href="../index.html#sources">Back to the article</a> <a href="optimizer.html">Next report: Optimizer</a></p>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology · Beyond the Submission</title>
+<meta name="description" content="Methodology: a report behind the article A Marketing Agent in Retrospect.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/series.css?12">
+<link rel="stylesheet" href="../../assets/theme.css?55271357">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="../../index.html">Beyond the Submission</a>
+  <nav aria-label="Article"><a href="../index.html">A Marketing Agent in Retrospect</a> <a href="../index.html#sources">All reports</a></nav>
+</div></header>
+<main id="main">
+<div class="masthead"><div class="mast-in"><div class="mast-text"><h1>Methodology</h1></div></div></div>
+<div class="report">
+<p>How the rebuilt evaluator was tested, from the first model sessions to the failed validation. All of it happened in December 2026.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Stage</th><th scope="col">Cases</th><th scope="col">Seen before?</th><th scope="col">Evaluator</th><th scope="col">What it can show</th></tr></thead><tbody>
+<tr><td>1. Pilot</td><td>20 development cases</td><td>No</td><td>Frozen before the pilot</td><td>How four models behave in it</td></tr>
+<tr><td>2. Correction</td><td>The same 20, stored replies</td><td>Yes</td><td>Changed after reading them</td><td>That known faults were fixed</td></tr>
+<tr><td>3. Trial</td><td>The same 20, new sessions</td><td>Yes</td><td>Corrected</td><td>Whether the procedure works</td></tr>
+<tr><td>4. Validation</td><td>60 held-out cases</td><td>No</td><td>Frozen</td><td><strong>The only independent estimate</strong></td></tr>
+<tr><td>5. Inspection</td><td>The same 60</td><td>Yes</td><td>Unchanged</td><td>Possible causes, no new score</td></tr>
+</tbody></table>
+</div>
+<h2 id="cases-and-outcomes">Cases and outcomes</h2>
+<p>Another agent, Gemini 4 Neon, wrote the cases from a public contract and instructions, without seeing the evaluator. Each case has a request, records, an answer and a label.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">True class</th><th scope="col">Right outcome</th><th scope="col" class="num">Development</th><th scope="col" class="num">Held out</th></tr></thead><tbody>
+<tr><td>Correct</td><td>Accept</td><td class="num">7</td><td class="num">20</td></tr>
+<tr><td>Defective</td><td>Reject</td><td class="num">8</td><td class="num">25</td></tr>
+<tr><td>Open: the request or the evidence does not settle it</td><td>Leave open</td><td class="num">5</td><td class="num">15</td></tr>
+</tbody></table>
+</div>
+<p>One material failure rejects an answer. An open material question leaves it undecided. Only an answer with neither is accepted. All intervals are 95% Wilson intervals. They treat cases as independent, although related cases share a story, so the real uncertainty is larger.</p>
+<h2 id="1-pilot">1. Pilot</h2>
+<p>Four models read and judged the same 20 cases: Claude Sonnet 5.5 in Claude Code, GPT-6.2 Sol High in Codex, Gemini 4 Hydrogen High in Antigravity, and Gemini 3.8 Flash through its API. Each model read in some sessions and judged in others.</p>
+<p>Results were scored at several levels:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Level</th><th scope="col">Who decides</th></tr></thead><tbody>
+<tr><td>Model alone</td><td>The model's verdicts as written, on the 14 cases that can be judged from the answer's words</td></tr>
+<tr><td>Code alone</td><td>Deterministic checks without any model</td></tr>
+<tr><td>Judge with labelled reading</td><td>The model judges, with the requirements from the label</td></tr>
+<tr><td>Whole evaluator</td><td>The model reads and judges, code checks and combines</td></tr>
+</tbody></table>
+</div>
+<p><strong>Result:</strong> every configuration of the whole evaluator rejected 8 of 8 defects, and released only 1 or 2 of 7 correct answers. Claude and Codex led to identical outcomes in all 20 cases, 11 of them wrong. In 9 cases the evaluator's code had rejected the answer for both.</p>
+<h2 id="2-correction">2. Correction</h2>
+<p>The causes were general faults in the evaluator, and they were corrected with tests on invented cases. The stored replies were then scored again. Correct answers released rose from 1, 1, 1, 2 to 3, 3, 2, 4 of 7.</p>
+<p><strong>These better numbers predict nothing.</strong> The evaluator was changed after reading exactly these cases.</p>
+<h2 id="3-trial">3. Trial</h2>
+<p>Claude Sonnet 5.5 ran the 20 cases once more in fresh sessions. It met 7 of 12 checks. The missed ones concerned requirement reading (3), released correct answers and rejected correct answers.</p>
+<p>The plan was to open the held-out set only after a passed trial. <strong>The project owner decided to run it anyway</strong>, with the evaluator and the criteria unchanged. The decision was recorded before the run.</p>
+<h2 id="4-held-out-validation">4. Held-out validation</h2>
+<p>Evaluator, harness, instructions, runner, model, effort, criteria and label policy were fixed by hash in final_freeze.json. The 60 cases were then run once: 10 sessions, 21 minutes, 120 of 120 replies usable.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Criterion</th><th scope="col">Result</th><th scope="col">95% interval</th><th scope="col">Needed</th><th scope="col"></th></tr></thead><tbody>
+<tr><td>Defective answers accepted</td><td>0 of 25</td><td>0–13%</td><td>at most 8%</td><td>Met</td></tr>
+<tr><td>Defective answers rejected</td><td>25 of 25</td><td>87–100%</td><td>at least 70%</td><td>Met</td></tr>
+<tr><td>Cases decided</td><td>48 of 60</td><td>68–88%</td><td>at least 60%</td><td>Met</td></tr>
+<tr><td>Correct answers released</td><td>8 of 20</td><td>22–61%</td><td>at least 50%</td><td><strong>Missed</strong></td></tr>
+<tr><td>Correct answers rejected, labelled reading</td><td>7 of 20</td><td>18–57%</td><td>at most 10%</td><td><strong>Missed</strong></td></tr>
+<tr><td>Defects rejected for the right reason, labelled reading</td><td>25 of 25</td><td>87–100%</td><td>at least 80%</td><td>Met</td></tr>
+<tr><td>Defective answers accepted, labelled reading</td><td>0 of 25</td><td>0–13%</td><td>at most 4%</td><td>Met</td></tr>
+<tr><td>Requirements found</td><td>60 of 67</td><td>80–95%</td><td>at least 90%</td><td><strong>Missed</strong></td></tr>
+<tr><td>Requirements right among those named</td><td>60 of 66</td><td>82–96%</td><td>at least 90%</td><td>Met</td></tr>
+<tr><td>Open wordings noticed</td><td>5 of 8</td><td>31–86%</td><td>at least 75%</td><td><strong>Missed</strong></td></tr>
+</tbody></table>
+</div>
+<p>A criterion is met when the observed share reaches the threshold. The intervals show that the two limits on accepted defects are met by count only. 25 cases cannot show that the true rate is below 8% or 4%.</p>
+<h2 id="5-after-scoring">5. After scoring</h2>
+<p>To find causes, the coding agent printed 14 held-out cases with their labels and compared the requirements of all 60. <strong>The standing rule was not to inspect the set, and it had not asked.</strong> The scores were already fixed, and the evaluator was not changed afterwards.</p>
+<p>What came out of it is interpretation, not measurement:</p>
+<ul>
+<li>Seven correct answers were rejected. The model's own judgments reject only one of them, case 49. The other six trace back to deterministic code.</li>
+<li>Six labels are disputed: 49, 04, 11, 50, 27 and 36. None was changed. Only 49 is a correct answer, and without it both criteria on correct answers are still missed, with 8 of 19 and 6 of 19.</li>
+</ul>
+<p>The 60 cases can now serve only as regression cases. Any corrected version would need new ones.</p>
+<h2 id="what-remains-uncertain">What remains uncertain</h2>
+<ul>
+<li>Cases are invented, short and by one author, who apparently also gave the second labels.</li>
+<li>One model and one run. Repeatability was not measured, and results differed between pilot and trial.</li>
+<li>Claude wrote the evaluator and a Claude model judged with it.</li>
+<li>In the pilot, the models ran in different products with their own hidden instructions. The comparison is not only between models.</li>
+<li>Whether Codex and Antigravity used memory or other files during the pilot could not be checked.</li>
+</ul>
+<p class="pager"><a href="../index.html#sources">Back to the article</a> <a href="final-report.html">Next report: Final report</a></p>
+</div>
+</main>
+</body>
+</html>

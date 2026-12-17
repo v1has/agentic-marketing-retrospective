@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference reliability · Beyond the Submission</title>
+<meta name="description" content="Inference reliability: a report behind the article A Marketing Agent in Retrospect.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/series.css?12">
+<link rel="stylesheet" href="../../assets/theme.css?55271357">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="../../index.html">Beyond the Submission</a>
+  <nav aria-label="Article"><a href="../index.html">A Marketing Agent in Retrospect</a> <a href="../index.html#sources">All reports</a></nav>
+</div></header>
+<main id="main">
+<div class="masthead"><div class="mast-in"><div class="mast-text"><h1>Inference reliability</h1></div></div></div>
+<div class="report">
+<blockquote><p><strong>Public edition</strong> of an internal report. Private paths read <code>PRIVATE</code>, and folder names follow the public repository. Quotations from challenge requests are paraphrased, one row of sample data was removed, and links to unpublished files are plain text. The findings are unchanged. "I" is the coding agent, Claude Code, that wrote the report.</p></blockquote>
+<p><strong>Implemented and tested offline, accepted provisionally · 16 December 2026 · Compatibility with the live service is not verified</strong></p>
+<p>The model client now separates failures that cannot have cost money from failures that might have, and stops sending while the service is unreachable. In a simulation of the failed run of 13 December, the released client held $7.55 for 515 failed name lookups and stopped with 183 of 500 requests complete. The new client holds nothing for failed lookups. After a 20-minute outage it finishes all 500 by itself.</p>
+<p>No model was called, no credit was spent and no historical file was changed.</p>
+<h2 id="1-what-went-wrong-on-13-december">1. What went wrong on 13 December</h2>
+<p>The facts come from <code>rebuilt/runs/full/ledger.jsonl</code>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Failure</th><th scope="col" class="num">Attempts</th><th scope="col" class="num">Counted toward the $10.30 cap</th><th scope="col">Could it have been charged?</th></tr></thead><tbody>
+<tr><td>Name lookup failed (<code>gaierror</code>), almost all from minute 30 to 48</td><td class="num">517</td><td class="num">$7.1959</td><td>No. There was no connection.</td></tr>
+<tr><td>Connection dropped or lost during a request</td><td class="num">13</td><td class="num">$0.7389</td><td>Yes. The balance fell about $0.125 more than the confirmed charges.</td></tr>
+<tr><td>Confirmed charges</td><td class="num"></td><td class="num">$2.3556</td><td></td></tr>
+</tbody></table>
+</div>
+<p>The released client wrote a reservation before it connected and kept it after every exception. It also went on asking, about 30 times a minute, until the reservations had used up the cap.</p>
+<h2 id="2-design">2. Design</h2>
+<p><strong>Connect first, reserve on disk second, send third.</strong></p>
+<ol>
+<li>The money is set aside in memory. It counts toward the cap from this moment, across all threads.</li>
+<li>The client connects: name lookup, TCP and TLS. A failure here releases the money. It is noted in <code>connectivity.jsonl</code> beside the ledger, with no ledger line and no used attempt number.</li>
+<li>The reservation is written to the ledger and flushed to disk.</li>
+<li>The first byte of the request is sent. From here every failure keeps its reservation unless the reply proves otherwise.</li>
+</ol>
+<p>What decides is where the failure happened, not the name of the error. The same <code>gaierror</code> raised after step 3 would keep its money. The ledger format is unchanged, so the cost checker, recovery command and reports work without a change.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Part</th><th scope="col">File</th></tr></thead><tbody>
+<tr><td>Limits, failure classes, transport, circuit breaker</td><td>reliability.py</td></tr>
+<tr><td>Budget, ledger, retries</td><td>models.py</td></tr>
+<tr><td>26 tests</td><td>test_reliability.py</td></tr>
+<tr><td>Planted faults, to test the tests</td><td>planted_faults.py</td></tr>
+<tr><td>Simulation of 13 December</td><td>outage_replay.py</td></tr>
+</tbody></table>
+</div>
+<h2 id="3-failure-classes">3. Failure classes</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Class</th><th scope="col">When</th><th scope="col">Money</th><th scope="col">Next step</th></tr></thead><tbody>
+<tr><td><code>not_sent</code></td><td>Lookup, connection or TLS handshake failed</td><td>Released</td><td>Retry with backoff, up to 8 times per call. Counts for the breaker.</td></tr>
+<tr><td><code>uncertain</code></td><td>Timeout, dropped connection or unknown status after sending started</td><td><strong>Held</strong></td><td>At most 3 such attempts per call. Counts for the breaker.</td></tr>
+<tr><td><code>provider</code></td><td>5xx, 408, or an error inside a 200 reply</td><td><strong>Held</strong>, or the reported charge</td><td>As above</td></tr>
+<tr><td><code>rate_limited</code></td><td>429</td><td>Released only with proof</td><td>Every thread waits as long as the provider asks. 5 attempts per call.</td></tr>
+<tr><td><code>account</code></td><td>401, 402</td><td>Released only with proof</td><td>The run stops and names the key or credit problem</td></tr>
+<tr><td><code>refused</code></td><td>400, 403, 404, 422</td><td>Released only with proof</td><td>No retry. Five 403 replies in a row stop the run.</td></tr>
+<tr><td><code>billable</code></td><td>The model answered, but the answer is empty or broken</td><td>Reported charge, or held</td><td>At most 3 such attempts per call</td></tr>
+</tbody></table>
+</div>
+<p><strong>Proof</strong> means the service's own JSON error message with no usage and no answer in it. A 403 login page from a hotel network is not proof, so its reservation is held.</p>
+<p><strong>Held money is never released automatically.</strong> It stays in the ledger as <code>cost_basis: reserved</code> until a person compares it with the provider's bill. The service offers no lookup for a request whose answer never arrived. If a reply carried an ID, the ledger keeps it as <code>generation</code>.</p>
+<p><strong>Waits</strong> start at 8 seconds and double up to 120, each multiplied by a random factor from 0.5 to 1. <code>Retry-After</code> is read as seconds or a date, and OpenRouter's <code>X-RateLimit-Reset</code> as a time. If the provider asks for more than 300 seconds, the run stops and can be resumed later, because asking earlier would ignore the instruction.</p>
+<h2 id="4-circuit-breaker">4. Circuit breaker</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">State</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td>Closed</td><td>Normal work</td></tr>
+<tr><td>Open</td><td>No request goes out. Waiting calls hold no money and use no attempts.</td></tr>
+<tr><td>Probing</td><td>One thread connects and hangs up. Nothing is sent, so it is free.</td></tr>
+<tr><td>Trial</td><td>After a good probe, exactly one real request goes out. If it works, the breaker closes. If not, the wait doubles.</td></tr>
+</tbody></table>
+</div>
+<p>It opens after 5 connection or provider failures in a row, or when half of the last 20 requests failed. Rate limits and refusals show that the service is reachable, so they do not open it.</p>
+<p><strong>The run stops, with everything saved, when</strong> the breaker stayed open for 30 minutes, 4 trial requests failed, or at least 5 failures together hold more than 20% of the cap. The same command then continues. Finished answers are never bought again.</p>
+<h3 id="limits">Limits</h3>
+<p>Each can be changed with an environment variable <code>INFERENCE_&lt;NAME&gt;</code>, for example <code>INFERENCE_GIVE_UP_S=3600</code>. Invalid values are rejected at the start.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Name</th><th scope="col" class="num">Default</th><th scope="col">Name</th><th scope="col" class="num">Default</th></tr></thead><tbody>
+<tr><td><code>TRIES</code></td><td class="num">5</td><td><code>OPEN_AFTER</code></td><td class="num">5</td></tr>
+<tr><td><code>UNCERTAIN_TRIES</code></td><td class="num">3</td><td><code>WINDOW</code></td><td class="num">20</td></tr>
+<tr><td><code>CONNECT_TRIES</code></td><td class="num">8</td><td><code>OPEN_SHARE</code></td><td class="num">0.5</td></tr>
+<tr><td><code>BASE_WAIT_S</code></td><td class="num">8</td><td><code>PROBE_WAIT_S</code></td><td class="num">5</td></tr>
+<tr><td><code>MAX_WAIT_S</code></td><td class="num">120</td><td><code>PROBE_MAX_S</code></td><td class="num">60</td></tr>
+<tr><td><code>CONNECT_TIMEOUT_S</code></td><td class="num">20</td><td><code>GIVE_UP_S</code></td><td class="num">1800</td></tr>
+<tr><td><code>ANSWER_TIMEOUT_S</code></td><td class="num">150</td><td><code>TRIALS</code></td><td class="num">4</td></tr>
+<tr><td><code>MAX_RETRY_AFTER_S</code></td><td class="num">300</td><td><code>HELD_SHARE</code></td><td class="num">0.2</td></tr>
+<tr><td><code>REFUSALS</code></td><td class="num">5</td><td></td><td class="num"></td></tr>
+</tbody></table>
+</div>
+<p>The tries, first wait and answer timeout are the released values. The others are judgments and were not tuned on data.</p>
+<h2 id="5-tests">5. Tests</h2>
+<p>The tests use the real client and transport against a provider inside the test process. Any other address is refused. Every ledger is also read by the existing, separate cost checker.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Scenario</th><th scope="col">Shown by the tests</th></tr></thead><tbody>
+<tr><td>1. DNS outage, 300 requests</td><td>0 sent, $0 held, under 60 lookups, the run stops by itself</td></tr>
+<tr><td>2. Failure before sending</td><td>Five kinds of error: no ledger line, no cost, attempt number unused</td></tr>
+<tr><td>3. Timeout after the provider started</td><td>Reservation held next to the answered retry, also after a restart</td></tr>
+<tr><td>4. Intermittent network</td><td>All 200 waiting requests finish after an outage. 150 requests finish with 30% of lookups failing. Each is paid once.</td></tr>
+<tr><td>5. Bad key</td><td>At most 4 requests for 100 calls, then a stop that names the problem</td></tr>
+<tr><td>6. Rate limiting</td><td>All threads wait as asked. Attempts are bounded.</td></tr>
+<tr><td>7. Concurrent requests near the cap</td><td>16 threads, mixed outcomes, 4 random seeds: spent plus set aside never passed the cap at any ledger write</td></tr>
+<tr><td>8. Process killed</td><td>Killed while connecting: nothing held. Killed after sending: held. Finished answers kept in both. Eight threads killed four times with requests on their way: at every restart the ledger counts at least what the provider could charge.</td></tr>
+<tr><td>9. Duplicates</td><td>8 threads asking the same call buy it once. The provider's request count equals the ledger's in a mixed run with retries.</td></tr>
+</tbody></table>
+</div>
+<p>All 26 pass on Python 3.14 and 3.12.</p>
+<h3 id="planted-faults">Planted faults</h3>
+<p><code>experiment.planted_faults</code> breaks a copy of the code in one place at a time and expects the tests to fail. <strong>They catch all 14 faults.</strong> Four faults had survived at some point:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Surviving fault</th><th scope="col">What it was</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>A failed lookup keeps its money</td><td><strong>A correctness risk if it ever happened, hidden by duplicate code.</strong> The money was released in two places, so breaking one changed nothing.</td><td>Released in one place. Caught by the outage test.</td></tr>
+<tr><td>A used connection reconnects by itself</td><td><strong>Equivalent today.</strong> Each connection carries one request, so there is no second send to repeat. It would become a risk of double charges if connections were ever reused.</td><td>A test now sends twice on one connection and requires an error. Caught.</td></tr>
+<tr><td>A second breaker check removed</td><td><strong>Equivalent.</strong> The step before it returns only when the breaker allows the request, under the same lock.</td><td>Dead code, deleted.</td></tr>
+<tr><td>A request waiting for its turn goes out after the breaker opened</td><td><strong>Unnecessary requests, up to one per thread.</strong> Each is still reserved and within the cap. The code was right, but no test proved it.</td><td>New test with twelve waiting requests. Caught.</td></tr>
+</tbody></table>
+</div>
+<p>Other groups of planted faults cover the optimizer and its integration. The existing agent, recovery, evaluator and optimizer suites pass. The release check on <code>full_v2</code> gives the same result as before: 0 failed, 49 for human review.</p>
+<h2 id="6-simulation-of-13-december">6. Simulation of 13 December</h2>
+<p>Both clients ran the 500 recorded requests through the real <code>main.run</code> with its four threads and three passes. Calls, charges, answer times, dropped connections and the moment the lookups failed come from the ledgers. Time ran 100 times faster.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col"></th><th scope="col" class="num">Recorded run</th><th scope="col" class="num">Released client, simulated</th><th scope="col" class="num">New client, simulated</th></tr></thead><tbody>
+<tr><td><strong>Network stays down</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Requests complete</td><td class="num">189</td><td class="num">183</td><td class="num">174</td></tr>
+<tr><td>Failed lookups written to the ledger</td><td class="num">517</td><td class="num">515</td><td class="num"><strong>0</strong></td></tr>
+<tr><td>Held for failed lookups</td><td class="num">$7.20</td><td class="num">$7.55</td><td class="num"><strong>$0</strong></td></tr>
+<tr><td>Held for uncertain requests</td><td class="num">$0.74</td><td class="num">$0.54</td><td class="num">$0.66</td></tr>
+<tr><td>Counted toward the cap</td><td class="num">$10.29</td><td class="num">$10.29</td><td class="num"><strong>$2.76</strong></td></tr>
+<tr><td>Stopped because</td><td class="num">cap used up</td><td class="num">cap used up</td><td class="num">unreachable for 30 minutes</td></tr>
+<tr><td><strong>Same command again, network back</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Requests complete</td><td class="num"></td><td class="num">183, the cap is still used up</td><td class="num"><strong>500</strong>, $7.26 counted</td></tr>
+<tr><td><strong>Network back after 20 minutes</strong></td><td class="num"></td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Requests complete</td><td class="num"></td><td class="num">183</td><td class="num"><strong>500</strong>, $7.17 counted</td></tr>
+<tr><td>Failed lookups</td><td class="num"></td><td class="num">522</td><td class="num">28, of which 22 were free probes</td></tr>
+</tbody></table>
+</div>
+<p><strong>Prevented in the repeated historical outage:</strong> 514 of 515 failed request attempts, and all $7.55 of wrong reservations. The new client made 32 free probes while it waited. The new client completes a few requests fewer before the outage only because thread timing differs from run to run.</p>
+<p>The recorded run confirms that the simulation is realistic: 515 failed lookups against 517, and a stop after 49 minutes against 48. The simulated hold is somewhat larger because the mix of waiting calls differs.</p>
+<h2 id="7-limitations">7. Limitations</h2>
+<ul>
+<li><strong>Not tested against the real service.</strong> TLS to OpenRouter and its real 429 replies are covered only by simulated replies. The first paid run should be small.</li>
+<li><strong>A retry after an uncertain failure can be charged twice.</strong> There is no key that makes OpenRouter ignore a repeat. Each attempt has its own reservation, so a double charge is counted, but it is not prevented.</li>
+<li><strong>The cap relies on the reservation being high enough.</strong> If a charge were larger than its reservation, the cap could be passed by the difference. In 2,285 recorded charges the largest was 48% of its reservation.</li>
+<li><strong>Held money needs a person.</strong> Nothing compares it with the bill automatically.</li>
+<li><strong>Two processes on one ledger are not prevented.</strong> Do not start a second copy of a run.</li>
+<li><strong>The stop for held money looks only at the current process.</strong> Otherwise a run could never be resumed. The cap itself covers earlier holds.</li>
+<li><strong>A long rate limit without a stated wait is slow.</strong> Each call makes 5 attempts and is then left for a later pass. No money is held.</li>
+<li><strong>Connection failures after the handshake are held</strong>, even if no byte arrived, because the client cannot know.</li>
+<li><strong><code>code.zip</code> is historical.</strong> It contains the released client. <code>check.py --archives</code> and <code>freeze_agent check agent_manifest_v3_4</code> now report <code>models.py</code> as different, as intended. The v3.4 source is in <code>rebuilt/runs/candidate_v3_4/</code>.</li>
+</ul>
+<h2 id="8-reproduce">8. Reproduce</h2>
+<p>From <code>rebuilt/</code>, without credentials:</p>
+<pre tabindex="0"><code>python -B -X utf8 -m agent.test_reliability</code></pre>
+<pre tabindex="0"><code>python -B -X utf8 -m experiment.planted_faults reliability</code></pre>
+<pre tabindex="0"><code>python -B -X utf8 -m experiment.outage_replay</code></pre>
+<p>The last takes about four minutes, needs the private ledgers, and writes only <code>rebuilt/runs/inference_reliability/outage_replay.json</code>.</p>
+<p class="pager"><a href="../index.html#sources">Back to the article</a> <a href="pilot-review.html">Next report: Pilot review</a></p>
+</div>
+</main>
+</body>
+</html>

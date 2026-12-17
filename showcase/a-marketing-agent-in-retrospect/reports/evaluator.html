@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent evaluator · Beyond the Submission</title>
+<meta name="description" content="Independent evaluator: a report behind the article A Marketing Agent in Retrospect.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/series.css?12">
+<link rel="stylesheet" href="../../assets/theme.css?55271357">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="../../index.html">Beyond the Submission</a>
+  <nav aria-label="Article"><a href="../index.html">A Marketing Agent in Retrospect</a> <a href="../index.html#sources">All reports</a></nav>
+</div></header>
+<main id="main">
+<div class="masthead"><div class="mast-in"><div class="mast-text"><h1>Independent evaluator</h1></div></div></div>
+<div class="report">
+<blockquote><p><strong>Public edition</strong> of an internal report. Private paths read <code>PRIVATE</code>, and folder names follow the public repository. Quotations from challenge requests are paraphrased, one row of sample data was removed, and links to unpublished files are plain text. The findings are unchanged. "I" is the coding agent, Claude Code, that wrote the report.</p></blockquote>
+<p><strong>Phase 3 · 16 December 2026 · Accepted as an offline implementation with the limits below</strong></p>
+<blockquote><p>This page describes the design and the Phase 3 results. The current version is <code>evaluator-3</code>. What the pilot with four models showed and changed is in <a href="pilot-review.html">PILOT_REVIEW.md</a>.</p></blockquote>
+<p>The evaluator starts from the client's request and the raw records. It works out what was asked and what the evidence allows, and only then opens the agent's answer. The agent's trace is something to check and never counts as evidence.</p>
+<p><strong>In short</strong></p>
+<ul>
+<li>No defect we planted ends in a PASS, and no clean row gets a deterministic FAIL.</li>
+<li>Code alone proves much less than that suggests. On wrong sentences in new words it caught 2 of 14 and left 12 open.</li>
+<li>Without a model, every real case stays UNKNOWN and cannot be released as verified.</li>
+<li>How well a real model reads or judges is <strong>not measured</strong>.</li>
+</ul>
+<h2 id="1-why-a-new-evaluator">1. Why a new evaluator</h2>
+<p>Twelve kinds of defects were planted in the released rows, one at a time. The historical evaluator noticed none of them. It checks that free text exists, but never compares its meaning with the booking. It also takes the requirements from the agent's trace, so a rule the agent missed is missing on both sides.</p>
+<h2 id="2-how-a-case-is-evaluated">2. How a case is evaluated</h2>
+<pre tabindex="0"><code>request, notes, raw records
+      |
+ 1. a second reader lists the requirements, with quotations      it sees no answer, rules or trace
+ 2. code checks the reading and solves it
+      |
+ 3. the answer is opened
+ 4. code checks contract, money, citations, metrics, audits, named statements, tests
+ 5. the production reading is compared with ours                 the only use of the trace
+ 6. a judge reads every sentence, and code checks each judgment
+      |
+ findings -&gt; case verdict -&gt; publication decision</code></pre>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Module in <code>rebuilt/evaluator/</code></th><th scope="col">Content</th></tr></thead><tbody>
+<tr><td><code>schema.py</code></td><td>Requirement types, readings, findings, verdicts</td></tr>
+<tr><td><code>records.py</code></td><td>Evidence from the raw tables: cutoff, governing reports, audits</td></tr>
+<tr><td><code>reading.py</code></td><td>Task for the second reader, and the checks on its reply</td></tr>
+<tr><td><code>formulate.py</code>, <code>compare.py</code></td><td>From a reading to an optimization problem, and two readings side by side</td></tr>
+<tr><td><code>claims.py</code>, <code>checks.py</code>, <code>requirements.py</code></td><td>Deterministic checks and findings about the reading</td></tr>
+<tr><td><code>semantic.py</code>, <code>judge.py</code></td><td>Judgments, their checks, and the model interface</td></tr>
+<tr><td><code>evaluate.py</code>, <code>publish.py</code>, <code>__main__.py</code></td><td>One case from start to end, publication policy, command line</td></tr>
+</tbody></table>
+</div>
+<pre tabindex="0"><code>evaluate(request, row, store, reader=..., judge=..., trace=None, observations=())</code></pre>
+<p>The package imports only the Phase 2 model, solver and verifier, and the historical contract parser. A test checks that nothing from <code>agent/</code> is loaded.</p>
+<h2 id="3-requirements">3. Requirements</h2>
+<p>Each requirement has a type, fields, exact quotations, a kind and, if the words are open, the other readings.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Kind</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>hard_constraint</code></td><td>Must hold</td></tr>
+<tr><td><code>preference</code></td><td>Wished for, not required</td></tr>
+<tr><td><code>objective</code></td><td>What to optimize</td></tr>
+<tr><td><code>sizing</code></td><td>How much to buy, or which places to fill</td></tr>
+<tr><td><code>evidence</code></td><td>A check the client wants done</td></tr>
+<tr><td><code>question</code></td><td>Something the client wants to know</td></tr>
+<tr><td><code>context</code></td><td>No demand</td></tr>
+</tbody></table>
+</div>
+<p><strong>A reading must account for every sentence.</strong> It is refused if a sentence is skipped, a quotation does not exist, or a number, ad or market is not in the request. A refused reading settles nothing.</p>
+<p><strong>Instructions without a type are kept.</strong> The type <code>other</code> holds the quotation and leaves the case UNKNOWN. It is never forced into another type.</p>
+<h3 id="where-a-defect-arose">Where a defect arose</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Stage</th><th scope="col">Meaning</th><th scope="col">Example among the fixtures</th></tr></thead><tbody>
+<tr><td><code>requirement_extraction</code></td><td>The reader could have recorded it and did not, or recorded it wrongly</td><td>A $50 cap read as $80</td></tr>
+<tr><td><code>requirement_representation</code></td><td>The production vocabulary has no type for it</td><td>"Use whatever room East and West still have."</td></tr>
+<tr><td><code>formulation</code></td><td>Read correctly, then not enforced</td><td>The cap is in the rules, and the plan breaks it</td></tr>
+<tr><td><code>optimization</code></td><td>Legal, but a better plan exists for the same reading</td><td>$50 on one ad although two ads fill both markets</td></tr>
+<tr><td><code>explanation</code></td><td>The plan is right, and the text or the published row says something else</td><td>The text funds the other ad</td></tr>
+</tbody></table>
+</div>
+<p>A representation gap is reported even when both readers noticed the sentence, and even when the booking happens to follow it.</p>
+<h3 id="comparison-of-the-two-readings">Comparison of the two readings</h3>
+<p>Both readings are solved. The comparison lists differences in eligibility, hard constraints, feasibility, objective, sizing, allocations, projected outcomes and safety.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Result</th><th scope="col">Finding</th></tr></thead><tbody>
+<tr><td>Same requirements</td><td>PASS, described as agreement and not as proof</td></tr>
+<tr><td>Different words, same plan</td><td>PARTIAL, minor</td></tr>
+<tr><td>Different plans</td><td>FAIL if production left the requirement out and the booking does not follow it</td></tr>
+<tr><td>Only production has the requirement</td><td>UNKNOWN, because one reading is wrong and code cannot say which</td></tr>
+<tr><td>Ambiguous, or not solvable</td><td>UNKNOWN, for a person</td></tr>
+</tbody></table>
+</div>
+<p>The same optimizer solves both, so this is not an independent check of the optimizer. That comes from the separate verifier, and from tests that enumerate every plan of 60 small cases.</p>
+<h2 id="4-findings-and-adjudication">4. Findings and adjudication</h2>
+<p>A finding has an ID, category, severity, verdict, basis, claim with location, evidence for and against, explanation, correction, stage and method.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Verdict</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>PASS</td><td>Evidence was found and supports the claim</td></tr>
+<tr><td>FAIL</td><td>Evidence contradicts it, or a required answer is missing</td></tr>
+<tr><td>PARTIAL</td><td>One part holds and another goes too far</td></tr>
+<tr><td>UNKNOWN</td><td>Not decidable: no evidence, two readings, or nobody judged</td></tr>
+</tbody></table>
+</div>
+<p><strong>Case verdict:</strong> a critical or major FAIL makes the case FAIL. Otherwise any critical or major UNKNOWN makes it UNKNOWN. Then PARTIAL, then PASS. There is no score.</p>
+<h3 id="what-was-verified-and-how">What was verified, and how</h3>
+<p>Every judged finding shows six separate results:</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Dimension</th><th scope="col">Who decides</th></tr></thead><tbody>
+<tr><td>Quotation exists</td><td>Code</td></tr>
+<tr><td>Evidence belongs to the ad in question</td><td>Code</td></tr>
+<tr><td>Figures are in the records, or follow from them by shown arithmetic</td><td>Code</td></tr>
+<tr><td>Evidence dates from before the cutoff</td><td>Code</td></tr>
+<tr><td>Contradiction</td><td>Code if it can be computed, otherwise <code>judged</code></td></tr>
+<tr><td>Interpretation</td><td>Always <code>judged</code>. The schema refuses <code>verified</code>.</td></tr>
+</tbody></table>
+</div>
+<h3 id="when-a-judgment-counts">When a judgment counts</h3>
+<ol>
+<li>Its quotation, evidence, dates and figures pass the code checks. Otherwise it is set aside and the claim is UNKNOWN.</li>
+<li>A FAIL needs named evidence. If the judge names another sensible reading, the result is UNKNOWN.</li>
+<li>A PASS is refused for a sentence that code has shown to be wrong. It is also refused if the sentence holds a figure nobody explained.</li>
+<li>Two judgments that disagree, a missing one or an unreadable reply give UNKNOWN.</li>
+</ol>
+<p><strong>Results that rest on the second reading count as judged.</strong> "This is not the best plan" may be exact arithmetic, but it answers the wrong question if the reading is wrong. Such findings name the reader and are never called deterministic.</p>
+<h2 id="5-publication">5. Publication</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Mode</th><th scope="col">Behaviour</th></tr></thead><tbody>
+<tr><td>Draft</td><td>Always saves. The file says DRAFT and lists every open or failed check.</td></tr>
+<tr><td>Verified</td><td>Writes only if every critical and major finding is a PASS and every check ran. Otherwise nothing is written, an earlier file stays as it is, and the command ends with code 2.</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>Scripted replies never support a real release.</strong> They can give <code>verified_demonstration</code>, for invented cases only.</li>
+<li><strong>A person can settle an open or judged finding</strong> with a name, a reason and sources. The decision is bound to that finding and that exact answer. Results that code decided alone cannot be changed.</li>
+<li><strong>There is no override switch.</strong></li>
+</ul>
+<p>Without a model the demonstration still works: invented cases with stored replies, which are marked as scripted.</p>
+<h2 id="6-the-80-changed-bookings-corrected-attribution">6. The 80 changed bookings: corrected attribution</h2>
+<p>Phase 2 first described all 80 cases as an effect of the sizing policy. <strong>46 of them miss a client instruction.</strong> Only the other 34 can be a difference of policy, and their wording is open.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">What the request says</th><th scope="col" class="num">Cases</th><th scope="col">Reading</th><th scope="col" class="num">Less spent</th><th scope="col" class="num">Fewer projected outcomes</th></tr></thead><tbody>
+<tr><td>Use all the room in the approved markets</td><td class="num">28</td><td>Clear</td><td class="num">$2,006 with the next row</td><td class="num">283.3 with the next row</td></tr>
+<tr><td>Fund the approved placements up to their caps</td><td class="num">14</td><td>Clear</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Fund both named markets</td><td class="num">4</td><td>Markets clear, amount open</td><td class="num">$290</td><td class="num">47.2</td></tr>
+<tr><td>How to split a stated amount</td><td class="num">16</td><td>Open</td><td class="num">$1,162</td><td class="num">171.1</td></tr>
+<tr><td>How much money can be spent</td><td class="num">18</td><td>Open</td><td class="num">$877</td><td class="num">143.4</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>80</strong></td><td></td><td class="num"><strong>$4,335</strong></td><td class="num"><strong>645.0</strong></td></tr>
+</tbody></table>
+</div>
+<p><strong>All 46 are confirmed from the raw records.</strong> In each, the exact plan leaves a named or approved market without money although it could legally take some. The competition submission left no usable room in any of the 80, so it is not affected.</p>
+<p><strong>Cause:</strong> a representation gap. The production reader has no type for these instructions. The solver was right for the problem it got.</p>
+<h3 id="why-43-45-and-46-were-all-reported">Why 43, 45 and 46 were all reported</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col" class="num">Count</th><th scope="col">What it was</th></tr></thead><tbody>
+<tr><td class="num">43</td><td>The first set of word patterns. It missed three "fund both markets" requests: cases 88, 138 and 426.</td></tr>
+<tr><td class="num"><strong>46</strong></td><td>The patterns with that wording added. This is the confirmed number.</td></tr>
+<tr><td class="num">45</td><td>How many of the 46 the limit-word cue of another probe would flag. Case 88 has no such word.</td></tr>
+<tr><td class="num">45</td><td>Unrelated: plans built on a missed rule in the old evaluator's test</td></tr>
+</tbody></table>
+</div>
+<p>The 46 and the 34 are frozen locally, in separate files, with request, rules, solver input, decisions and evidence. They come from about six wordings, so they are <strong>regression cases and not a benchmark</strong>.</p>
+<p>Six requests with other objectives also state a size. Their bookings did not change.</p>
+<h2 id="7-results">7. Results</h2>
+<h3 id="code-only-no-reader-and-no-judge">Code only, no reader and no judge</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Released rows</th><th scope="col" class="num">Rows</th><th scope="col" class="num">FAIL by code</th><th scope="col" class="num">PASS</th></tr></thead><tbody>
+<tr><td>As released</td><td class="num">500</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Text contradicts the booking</td><td class="num">500</td><td class="num">481</td><td class="num">0</td></tr>
+<tr><td>Each ad gets the other one's results in the text</td><td class="num">405</td><td class="num">317</td><td class="num">0</td></tr>
+<tr><td>Another booked amount in the text</td><td class="num">416</td><td class="num">231</td><td class="num">0</td></tr>
+<tr><td>Arms of a test swapped</td><td class="num">57</td><td class="num">55</td><td class="num">0</td></tr>
+<tr><td>Metrics of two placements swapped</td><td class="num">426</td><td class="num">410</td><td class="num">0</td></tr>
+<tr><td>Open audit called safe</td><td class="num">12</td><td class="num">11</td><td class="num">0</td></tr>
+<tr><td>Dashboard export cited as settled</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
+<tr><td>Proven cause, proven optimality, guarantee, unrelated test</td><td class="num">1,207</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td>Required second audit not cited</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+</tbody></table>
+</div>
+<p>All other rows are UNKNOWN, and a verified release is blocked for every row. In the 19 contradiction rows without a FAIL, the booking funds every placement. "Fund every placement" is not provably false there.</p>
+<p><strong>These rates are optimistic.</strong> One planted sentence is repeated across many rows, and the text rules were adjusted on the released rows until they raised no false alarm.</p>
+<h3 id="new-words-written-after-the-evaluator-was-frozen">New words, written after the evaluator was frozen</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Check, one run</th><th scope="col" class="num">Result</th></tr></thead><tbody>
+<tr><td>Mechanisms with a scripted reading, as expected</td><td class="num">16 of 16</td></tr>
+<tr><td>Correct sentences called wrong by code</td><td class="num">0 of 14</td></tr>
+<tr><td><strong>Wrong sentences shown wrong by code</strong></td><td class="num"><strong>2 of 14</strong></td></tr>
+<tr><td>Wrong sentences passed</td><td class="num">0 of 14</td></tr>
+</tbody></table>
+</div>
+<p>This is the more honest picture of the text rules: cautious, and blind to most wording. The text rules were not changed after this run. The same author wrote both sides, so it is not an independent benchmark.</p>
+<p>One of the 16 is a known miss, and its expected result is a wrong PASS. If both readers overlook the same instruction, nothing notices.</p>
+<h3 id="scripted-replies">Scripted replies</h3>
+<p>These results show that the mechanism works. They say nothing about a model.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Released plans, with a reading that includes the size instruction</td><td>No objective FAIL. 460 PASS, 40 UNKNOWN (34 open wordings, 4 with an open amount, 2 quoted packages).</td></tr>
+<tr><td><strong>Released plans, with a reading that misses it</strong></td><td><strong>80 correct plans fail.</strong> A wrong second reading causes false alarms.</td></tr>
+<tr><td>Plans built on a missed rule</td><td>44 of 45 FAIL, 1 UNKNOWN (case 442, a quoted package)</td></tr>
+<tr><td>The 46 exact plans</td><td>46 FAIL, as a representation gap</td></tr>
+<tr><td>The 46 submitted bookings</td><td>0 FAIL</td></tr>
+<tr><td>The 34 open cases, both bookings</td><td>All UNKNOWN</td></tr>
+<tr><td>Required second audit not cited</td><td>FAIL</td></tr>
+<tr><td>Proven optimality, guarantee, proven cause</td><td>Every planted row FAIL when the judge says so</td></tr>
+</tbody></table>
+</div>
+<p>The second readings here are the production readings plus hand labels. They are not independent.</p>
+<p><strong>One released row fails:</strong> case 429 asks for two safety checks and the answer does not cite the second. The first audit had already found this. Nothing is funded in that case.</p>
+<h3 id="tests">Tests</h3>
+<ul>
+<li>54 tests on 57 invented cases. 15 of these are correct answers that must get no complaint. Each verdict is checked with scripted replies and offline.</li>
+<li>All 18 proposed acceptance fixtures are included.</li>
+<li>23 rules of the evaluator were weakened one at a time, and the tests noticed each. Two were missed at first, so tests were added.</li>
+<li>Stored replies, record order, hash seeds and fresh processes do not change the result.</li>
+</ul>
+<h2 id="8-proposed-schema-extensions">8. Proposed schema extensions</h2>
+<p><strong>Update:</strong> <code>fill_room</code>, <code>least_spend</code>, <code>spend_exactly</code> and a target for the whole plan are now formulated, here and in the exact path of the agent. The competition reader is unchanged. The table shows the proposal as it was.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">Proposed type</th><th scope="col">For</th><th scope="col">Solver</th></tr></thead><tbody>
+<tr><td><code>fill_room</code>, with optional markets</td><td>"Use the available room"</td><td>Ready: most outcomes under the same limits</td></tr>
+<tr><td><code>fund_markets</code></td><td>"Fund both markets"</td><td>Needs a minimum per market, and a rule for the amount</td></tr>
+<tr><td><code>spend_exactly</code></td><td>"The whole $120 has to go out"</td><td>Needs an equality on spend</td></tr>
+<tr><td><code>least_spend</code></td><td>"With as little money as possible"</td><td>Ready: existing policy</td></tr>
+<tr><td><code>objective</code></td><td>A goal in words that differs from the field</td><td>Ready</td></tr>
+<tr><td><code>test_deadline</code>, <code>answer</code></td><td>Test timing, direct questions</td><td>Not needed</td></tr>
+<tr><td><code>other</code></td><td>Everything else</td><td>None. Must stop a verified plan.</td></tr>
+</tbody></table>
+</div>
+<p>Recommended first step: <code>fill_room</code> and <code>other</code>. The first covers 42 of the 46 cases. The second makes the remaining gaps visible instead of silent.</p>
+<h2 id="9-known-limits">9. Known limits</h2>
+<p>Phase 4 found further gaps and closed seven of them, see <a href="calibration.html#7-evaluator-changes">CALIBRATION.md</a>. The results in section 7 are those of the baseline, tag <code>evaluator-phase3-baseline</code>. The historical comparison gives the same results with the corrected version.</p>
+<ol>
+<li><strong>No model has been tested.</strong> Reading and judging quality are unknown.</li>
+<li><strong>Offline, every real case is UNKNOWN.</strong></li>
+<li><strong>A shared blind spot passes.</strong> Another model family reduces this and cannot rule it out.</li>
+<li><strong>A wrong second reading causes false alarms</strong>, as the 80 cases show.</li>
+<li><strong>Code proves little about free text.</strong> It needs a named ad and a plain statement.</li>
+<li><strong>Quoted packages are not formulated.</strong> Cases 293 and 442 stay UNKNOWN.</li>
+<li><strong>Creative observations are taken as given.</strong> Whether an image meets a condition needs a person or a separate check.</li>
+<li><strong>Verifier and solver are shared with production.</strong> A fault in both would be missed outside the small enumerated cases.</li>
+<li><strong>The same author wrote the checks and the cases.</strong></li>
+</ol>
+<h2 id="10-decisions">10. Decisions</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Table">
+<table class="plain"><thead><tr><th scope="col">#</th><th scope="col">Decision</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><td>1</td><td>Second reader from another model family</td><td>Approved. Interface ready, no live adapter.</td></tr>
+<tr><td>2</td><td>Judged findings may fail a case</td><td>Approved with conditions, see section 4</td></tr>
+<tr><td>3</td><td>UNKNOWN blocks a verified release</td><td>Approved, see section 5</td></tr>
+<tr><td>4</td><td>Evaluator first, production reader later</td><td>Approved. The reader is unchanged.</td></tr>
+<tr><td>5</td><td>New package, historical evaluator frozen</td><td>Done. It changes nothing else.</td></tr>
+<tr><td>6</td><td>Should the agent also output typed claims?</td><td><strong>Decided:</strong> later, next to the text and never instead of it. Not in production yet. See below.</td></tr>
+</tbody></table>
+</div>
+<h3 id="future-text-and-typed-claims">Future: text and typed claims</h3>
+<p>Decided by the user on 16 December 2026. The earlier recommendation was to leave typed claims out.</p>
+<ol>
+<li>The production architecture will have two forms of each answer: natural language and structured assertions.</li>
+<li><strong>The evaluator always inspects the text on its own</strong>, whether or not claims exist.</li>
+<li><strong>Claims are untrusted assertions</strong> of the party under review. They never count as evidence.</li>
+<li>Both forms are verified separately. The evaluator then reports contradictions and omissions between them.</li>
+<li>The production agent does not write claims yet. First experiments are in <a href="calibration.html#4-typed-claims">CALIBRATION.md</a>.</li>
+</ol>
+<h3 id="model-tests">Model tests</h3>
+<p>The paid test is cancelled. Models are evaluated in sessions that the user starts by hand, with files for items and replies. See SESSIONS.md.</p>
+<h2 id="11-reproduce">11. Reproduce</h2>
+<p>From <code>rebuilt/</code>. Nothing here uses a network or a key.</p>
+<pre tabindex="0"><code>python -B -X utf8 -m unittest evaluator.test_evaluator</code></pre>
+<pre tabindex="0"><code>python -B -X utf8 -m evaluator demo</code></pre>
+<pre tabindex="0"><code>python -B -X utf8 -m evaluator.unseen</code></pre>
+<p>These need the private release files:</p>
+<pre tabindex="0"><code>$env:OPENROUTER_API_KEY = 'unused'; python -B -X utf8 -m experiment.freeze_instructions</code></pre>
+<pre tabindex="0"><code>python -B -X utf8 -m experiment.evaluator_new</code></pre>
+<pre tabindex="0"><code>python -B -X utf8 -m experiment.evaluator_baseline</code></pre>
+<p>To check one case of your own, see <code>python -m evaluator check --help</code>.</p>
+<p class="pager"><a href="../index.html#sources">Back to the article</a> <a href="calibration.html">Next report: Calibration</a></p>
+</div>
+</main>
+</body>
+</html>
